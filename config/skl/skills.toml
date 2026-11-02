@@ -31,10 +31,6 @@ skills = "*"
 source = "mattpocock/skills"
 skills = ["grill-with-docs", "teach", "wait-what"]
 
-[sources.orca]
-source = "stablyai/orca"
-skills = ["computer-use", "orca-cli", "orchestration"]
-
 [sources.tuist]
 source = "tuist/agent-skills"
 skills = [
