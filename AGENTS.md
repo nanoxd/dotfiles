@@ -35,7 +35,7 @@ Never commit secrets such as `config/gh/hosts.yml` or `aws/credentials`.
   layers. Edited directly (no Goku).
 - `config/skl/` – agent skills manifest. Edit `skills.toml`, run `skl sync`,
   commit both it and `skills.lock`.
-- `config/mise/` – tool versions (Node, Zig).
+- `config/mise/` – tool versions (Node).
 - `pi/agent/` – Pi agent settings and extensions.
 - Smaller configs: `bat`, `bd`, `gh`, `herdr`, `starship.toml`, `stylua`, `zed`,
   plus `gitconfig`, `gitignore` (global), `gitattributes`, and `lldbinit`.
