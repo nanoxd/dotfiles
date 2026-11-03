@@ -1,7 +1,6 @@
 [user]
   name = Fernando Paredes
   email = nano@fdp.io
-  signingkey = /Users/nano/.ssh/id_ed25519.pub
 
 [push]
   default = current
@@ -167,11 +166,6 @@
 
 [diff "provision"]
   textconv = openssl smime -inform der -verify -in
-
-[filter "lfs"]
-  smudge = git-lfs smudge -- %f
-  required = true
-  clean = git-lfs clean -- %f
 
 [feature]
   # manyFiles = true  # Only enable if needed for large repos

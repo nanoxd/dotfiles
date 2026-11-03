@@ -8,6 +8,6 @@ Install `mise` in `~/.local/bin` or through Homebrew. Run `mise install` to inst
 
 Starship, zoxide, eza, and trash are optional. In interactive sessions Fish reports a missing zoxide, eza, or mise on stderr and stays quiet for scripts. Create `~/.config/fish/.allow_missing_command` to suppress those notices.
 
-Zsh bootstraps Zinit on first interactive startup and continues without managed plugins if installation fails. Fish plugin names live in `config/fish/fish_plugins`. Use `fisher update` after installing Fisher to restore them.
+Zsh bootstraps Zinit on first interactive startup and continues without managed plugins if installation fails. Fish plugin names live in `config/fish/fish_plugins`. Bootstrap restores them with `make fish-plugins`. Use `fisher update` for later plugin updates.
 
 Machine-specific overrides remain in `~/.zshrc.local` and `~/.fish`. Fish's Homebrew mise auto-activation is disabled because `conf.d/zz_mise.fish` handles activation after the other PATH setup.

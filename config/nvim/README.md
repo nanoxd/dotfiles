@@ -7,7 +7,8 @@ This configuration targets Neovim 0.12 or newer. It uses Lazy for plugins, Mason
 On macOS, install the command-line dependencies and Xcode Command Line Tools before opening Neovim.
 
 ```sh
-brew install neovim tree-sitter-cli ripgrep fd fzf node
+brew install neovim tree-sitter-cli ripgrep fd fzf mise
+mise install
 xcode-select --install # only if the Command Line Tools are missing
 ```
 

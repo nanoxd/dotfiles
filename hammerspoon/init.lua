@@ -19,8 +19,14 @@ spoon.ReloadConfiguration:start()
 
 -- Hide the app if it is frontmost, otherwise launch or focus it. Returns true
 -- when the app was brought forward.
-local function launchOrHide(bundleID)
-  local app = hs.application.find(bundleID)
+local function launchOrHide(bundleID, name)
+  local app = hs.application.applicationsForBundleID(bundleID)[1]
+
+  -- Check on each press so an app installed later works without a reload.
+  if not app and not hs.application.pathForBundleID(bundleID) then
+    utils.notify((name or bundleID) .. ' is not installed')
+    return false
+  end
 
   if app and app:isFrontmost() then
     app:hide()
@@ -28,7 +34,7 @@ local function launchOrHide(bundleID)
   end
 
   if not hs.application.launchOrFocusByBundleID(bundleID) then
-    utils.notify('Unable to launch ' .. bundleID)
+    utils.notify('Unable to launch ' .. (name or bundleID))
     return false
   end
   return true
@@ -78,9 +84,9 @@ local function withAppMainWindow(bundleID, attemptsRemaining, fn)
   return false
 end
 
-local function bindHotkey(bundleID, key, height)
+local function bindHotkey(bundleID, key, height, name)
   hs.hotkey.bind(utils.hyper, key, function()
-    if not launchOrHide(bundleID) then return end
+    if not launchOrHide(bundleID, name) then return end
     withAppMainWindow(bundleID, 10, function(win) moveWindowToCurrentSpace(win, height) end)
   end)
 end
@@ -88,7 +94,7 @@ end
 -- App Keybindings --
 
 local rexBundleID = 'com.superlogical.rex'
-bindHotkey(rexBundleID, 't', 1) -- full screen Rex
+bindHotkey(rexBundleID, 't', 1, 'Rex') -- full screen Rex
 hs.hotkey.bind(utils.hyper, 'b', function() launchOrHide 'company.thebrowser.Browser' end) -- Arc
 hs.hotkey.bind(utils.hyper, 'f', function() launchOrHide 'com.DanPristupov.Fork' end) -- Fork
 
