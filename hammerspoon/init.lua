@@ -93,8 +93,8 @@ end
 
 -- App Keybindings --
 
-local rexBundleID = 'com.superlogical.rex'
-bindHotkey(rexBundleID, 't', 1, 'Rex') -- full screen Rex
+-- local rexBundleID = 'com.superlogical.rex'
+-- bindHotkey(rexBundleID, 't', 1, 'Rex') -- full screen Rex
 hs.hotkey.bind(utils.hyper, 'b', function() launchOrHide 'company.thebrowser.Browser' end) -- Arc
 hs.hotkey.bind(utils.hyper, 'f', function() launchOrHide 'com.DanPristupov.Fork' end) -- Fork
 
