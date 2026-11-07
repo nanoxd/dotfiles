@@ -1,0 +1,18 @@
+{
+  "layer" : {
+    "bindings" : [
+      {
+        "action" : "client.visibility.toggle",
+        "keys" : [
+          "ctrl+alt+shift+cmd+t"
+        ],
+        "source" : "settings"
+      }
+    ],
+    "name" : "settings"
+  },
+  "migrations" : [
+    "bracket-characters"
+  ],
+  "version" : 1
+}

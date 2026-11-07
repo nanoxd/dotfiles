@@ -30,6 +30,8 @@ Never commit secrets such as `config/gh/hosts.yml` or `aws/credentials`.
   here and `lua/keys.lua` in Neovim.
 - `config/rex/init.lua` – Rex terminal config. Ghostty (`config/ghostty/`) is
   still used on some machines.
+- `rex-shortcuts/` – shortcuts set in the Rex app's settings, which Rex writes
+  to `shortcuts.json`. Linked as its Application Support `Shortcuts` folder.
 - `hammerspoon/` – window management and Hyper-key app launching.
 - `config/karabiner/karabiner.json` – Caps Lock to Hyper/Escape and key
   layers. Edited directly (no Goku).

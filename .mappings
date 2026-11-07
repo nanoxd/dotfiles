@@ -16,6 +16,7 @@ zshrc = "~/.zshrc"
 
 [darwin]
 lldbinit = "~/.lldbinit"
+rex-shortcuts = "~/Library/Application Support/com.superlogical.rex/Shortcuts"
 
 [freebsd]
 
