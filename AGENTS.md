@@ -45,7 +45,8 @@ Never commit secrets such as `config/gh/hosts.yml` or `aws/credentials`.
   `git-cut-branch`, `git-edit-new`, `git-fco`, `git-large-files`,
   `git-search`, `git-undo`, `run-command-on-git-revisions`) and utilities
   (`e`, `o`, `pbedit`, `cpssh`, `each_folder`, `change-extension`,
-  `clean-even-numbered-files`, `webm-to-mp4`, `fish-profile`, `zupg`).
+  `clean-even-numbered-files`, `webm-to-mp4`, `fish-profile`, `zupg`,
+  `y`).
 
 ## Git configuration
 
