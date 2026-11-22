@@ -5,76 +5,44 @@ Downloads each URL with yt-dlp, fetching every distinct video once.
 
 When yt-dlp falls back to its generic extractor, a page often yields the
 same video several times (a <video> tag, og:video, JSON-LD, an embed).
-y probes the page first and treats entries as duplicates when any of
-these match:
+y removes the copies two ways:
 
-  - embeds resolve to the same extractor and video ID
-  - URLs match after normalization (scheme, case, fragment, tracking
-    params, and the query string on media-file paths are ignored)
-  - direct files share total size and the hash of their first 64 KB
+  - Embeds (YouTube, Vimeo, ...) go through a temporary download archive,
+    so yt-dlp skips any video ID it has already fetched in this run.
+  - Direct media files are compared before downloading. Two count as the
+    same when their URLs match after normalization (scheme, case, www,
+    fragment and tracking params ignored), or when they have the same size
+    and the same first and last 64 KB. Copies are excluded by entry ID.
 
-Only the first entry of each group is downloaded. Pass -a to skip the
-check. Site-specific playlists are passed through untouched.
+Pass -a to skip the check. Anything after -- goes to yt-dlp.
 """
 
 import hashlib
+import http.client
 import json
 import os
-import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-
-def ensure_yt_dlp_python():
-    """Re-exec under yt-dlp's own interpreter so its extractors can be imported.
-
-    Homebrew installs yt-dlp in a private virtualenv. Its URL patterns turn an
-    embed URL into a video ID with no network request.
-    """
-    try:
-        import yt_dlp  # noqa: F401
-        return
-    except ImportError:
-        pass
-    if os.environ.get("Y_REEXEC"):
-        return
-    exe = shutil.which("yt-dlp")
-    if not exe:
-        return
-    with open(os.path.realpath(exe), "rb") as f:
-        first = f.readline().decode(errors="replace")
-    if not first.startswith("#!"):
-        return
-    interp = first[2:].strip().split()[0]
-    if os.access(interp, os.X_OK):
-        os.environ["Y_REEXEC"] = "1"
-        os.execv(interp, [interp, os.path.abspath(__file__), *sys.argv[1:]])
-
-
-ensure_yt_dlp_python()
-
-try:
-    from yt_dlp.extractor import get_info_extractor
-except ImportError:
-    get_info_extractor = None
-
-MEDIA_EXTS = (
-    ".mp4", ".m4v", ".mov", ".webm", ".mkv", ".avi", ".flv", ".ts",
-    ".m3u8", ".mpd", ".mp3", ".m4a", ".aac", ".ogg", ".opus", ".wav",
-)
 TRACKING = ("utm_", "fbclid", "gclid", "mc_")
-FINGERPRINT_BYTES = 64 * 1024
+CHUNK = 64 * 1024
+TIMEOUT = 15
 
-# Options forwarded to the probe so it sees what the download will see.
+# Options forwarded to the probe so it sees the page the download will see.
 PROBE_OPTS_WITH_VALUE = {
     "--cookies", "--cookies-from-browser", "--referer", "--add-header",
-    "--user-agent", "--impersonate", "--proxy", "--username", "--password",
-    "--video-password",
+    "--user-agent", "--impersonate", "--proxy", "-u", "--username",
+    "-p", "--password", "--video-password", "--twofactor", "--ap-mso",
+    "--ap-username", "--ap-password", "--socket-timeout", "--config-locations",
+    "--source-address", "--geo-verification-proxy", "--extractor-args",
 }
+PROBE_FLAGS = {"-n", "--netrc", "--ignore-config", "--no-config", "--no-check-certificates",
+               "-4", "--force-ipv4", "-6", "--force-ipv6", "--legacy-server-connect"}
 
 
 def log(msg):
@@ -85,7 +53,10 @@ def probe_args(extra):
     out, i = [], 0
     while i < len(extra):
         arg = extra[i]
-        if arg.split("=", 1)[0] in PROBE_OPTS_WITH_VALUE:
+        name = arg.split("=", 1)[0]
+        if arg in PROBE_FLAGS:
+            out.append(arg)
+        elif name in PROBE_OPTS_WITH_VALUE:
             if "=" in arg:
                 out.append(arg)
             elif i + 1 < len(extra):
@@ -99,56 +70,44 @@ def normalize_url(url):
     p = urllib.parse.urlsplit(url)
     host = (p.hostname or "").lower().removeprefix("www.")
     port = f":{p.port}" if p.port and p.port not in (80, 443) else ""
-    path = p.path or "/"
-    if path.lower().endswith(MEDIA_EXTS):
-        query = ""
-    else:
-        pairs = urllib.parse.parse_qsl(p.query, keep_blank_values=True)
-        pairs = [(k, v) for k, v in pairs if not k.lower().startswith(TRACKING)]
-        query = urllib.parse.urlencode(sorted(pairs))
-    return f"url:{host}{port}{path}?{query}"
+    pairs = urllib.parse.parse_qsl(p.query, keep_blank_values=True)
+    pairs = [(k, v) for k, v in pairs if not k.lower().startswith(TRACKING)]
+    query = urllib.parse.urlencode(sorted(pairs))
+    return f"url:{host}{port}{p.path or '/'}?{query}"
+
+
+def fetch_range(url, headers, spec):
+    req = urllib.request.Request(url, headers={**headers, "Range": f"bytes={spec}"})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+        return resp.status, resp.headers, resp.read(CHUNK)
 
 
 def fingerprint(fmt):
-    """Hash the first bytes of a direct HTTP file, keyed with its size."""
-    if fmt.get("protocol") not in ("http", "https"):
+    """Key a direct HTTP file by its size plus its first and last 64 KB."""
+    if fmt.get("protocol") not in ("http", "https") or not fmt.get("url"):
         return None
     headers = dict(fmt.get("http_headers") or {})
-    headers["Range"] = f"bytes=0-{FINGERPRINT_BYTES - 1}"
-    req = urllib.request.Request(fmt["url"], headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            if resp.status == 206:
-                total = (resp.headers.get("Content-Range") or "").rpartition("/")[2]
-            else:
-                total = resp.headers.get("Content-Length") or ""
-            head = resp.read(FINGERPRINT_BYTES)
-    except (urllib.error.URLError, OSError, ValueError):
+        status, resp_headers, head = fetch_range(fmt["url"], headers, f"0-{CHUNK - 1}")
+        if status == 206:
+            total = (resp_headers.get("Content-Range") or "").rpartition("/")[2]
+        else:
+            total = resp_headers.get("Content-Length") or ""
+        if not total.isdigit() or not head:
+            return None
+        tail = b""
+        if status == 206 and int(total) > CHUNK:
+            status, _, tail = fetch_range(fmt["url"], headers, f"-{CHUNK}")
+            if status != 206:
+                return None
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError):
         return None
-    if not head:
-        return None
-    return f"bytes:{total}:{hashlib.sha256(head).hexdigest()}"
+    digest = hashlib.sha256(head + b"\0" + tail).hexdigest()
+    return f"bytes:{total}:{digest}"
 
 
-def embed_id(entry):
-    """Return extractor:id for an embed from its URL alone, without fetching it."""
-    ie_key = entry.get("ie_key")
-    if not (get_info_extractor and ie_key and entry.get("url")):
-        return None
-    try:
-        video_id = get_info_extractor(ie_key).get_temp_id(entry["url"])
-    except Exception:
-        return None
-    return f"id:{ie_key}:{video_id}" if video_id else None
-
-
-def entry_keys(entry):
+def direct_keys(entry):
     keys = set()
-    if entry.get("_type") in ("url", "url_transparent"):
-        keys.add(normalize_url(entry.get("url") or ""))
-        if key := embed_id(entry):
-            keys.add(key)
-        return keys
     formats = entry.get("formats") or []
     for fmt in formats:
         for field in ("url", "manifest_url"):
@@ -158,45 +117,68 @@ def entry_keys(entry):
         keys.add(normalize_url(entry["url"]))
     # One fingerprint per entry is enough: try the best direct format first.
     for fmt in reversed(formats):
-        if fmt.get("url") and (key := fingerprint(fmt)):
+        if key := fingerprint(fmt):
             keys.add(key)
             break
     return keys
 
 
-def distinct_items(info):
-    """1-based playlist indices of the first entry in each duplicate group."""
-    entries = list(enumerate(info.get("entries") or [], 1))
-    entries = [(i, e) for i, e in entries if e]
-    # Fingerprinting makes a network request per file, so run them together.
+def duplicate_ids(info):
+    """IDs of direct-media entries that repeat an earlier entry."""
+    entries = [
+        (i, e) for i, e in enumerate(info.get("entries") or [], 1)
+        if e and e.get("_type") not in ("url", "url_transparent", "playlist")
+        and e.get("id")
+    ]
     with ThreadPoolExecutor(max_workers=8) as pool:
-        all_keys = list(pool.map(lambda ie: entry_keys(ie[1]), entries))
-    seen = {}  # key -> index of the entry that first claimed it
-    keep = []
-    for (index, _), keys in zip(entries, all_keys):
-        matches = sorted(k for k in keys if k in seen)
-        if matches:
-            first = seen[matches[0]]
-            why = ", ".join(sorted({k.split(":", 1)[0] for k in matches}))
-            log(f"entry {index} duplicates entry {first} (same {why}), skipping")
-        else:
-            keep.append(index)
-            first = index
+        all_keys = list(pool.map(lambda ie: direct_keys(ie[1]), entries))
+
+    # Union-find over entries, joined by any shared key.
+    parent = list(range(len(entries)))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    owner = {}
+    for n, keys in enumerate(all_keys):
         for k in keys:
-            seen.setdefault(k, first)
-    return keep
+            if k in owner:
+                a, b = find(owner[k]), find(n)
+                parent[max(a, b)] = min(a, b)
+            else:
+                owner[k] = n
+
+    skip = []
+    for n, (index, entry) in enumerate(entries):
+        root = find(n)
+        if root != n:
+            log(f"entry {index} duplicates entry {entries[root][0]}, skipping")
+            skip.append(entry["id"])
+    return skip
 
 
 def probe(url, popts):
     cmd = ["yt-dlp", *popts, "--flat-playlist", "--dump-single-json",
            "--no-warnings", "--", url]
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        log("probe timed out, downloading without the duplicate check")
+        return None
     if res.returncode != 0:
+        log("probe failed, downloading without the duplicate check")
         return None
     try:
         return json.loads(res.stdout)
     except json.JSONDecodeError:
         return None
+
+
+def quote_filter_value(value):
+    return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
 
 
 def main(argv):
@@ -217,21 +199,31 @@ def main(argv):
         return 1
 
     popts = probe_args(extra)
+    user_filter = any(a.split("=", 1)[0] in ("--match-filter", "--match-filters") for a in extra)
     status = 0
-    for url in urls:
-        args = []
-        info = probe(url, popts) if check else None
-        if (
-            info
-            and info.get("_type") == "playlist"
-            and (info.get("extractor_key") or "").startswith("Generic")
-            and len(info.get("entries") or []) > 1
-        ):
-            keep = distinct_items(info)
-            log(f"{len(keep)} distinct of {len(info['entries'])} entries")
-            args = ["--playlist-items", ",".join(map(str, keep))]
-        code = subprocess.run(["yt-dlp", *args, *extra, "--", url]).returncode
-        status = status or code
+    with tempfile.TemporaryDirectory(prefix="y-") as tmp:
+        for n, url in enumerate(urls):
+            args = []
+            if check:
+                # A fresh archive per URL: yt-dlp skips repeated video IDs,
+                # which covers embeds of the same video under different URLs.
+                args += ["--download-archive", os.path.join(tmp, f"archive-{n}.txt")]
+                info = probe(url, popts)
+                if (
+                    info
+                    and info.get("_type") == "playlist"
+                    and (info.get("extractor_key") or "").startswith("Generic")
+                    and len(info.get("entries") or []) > 1
+                ):
+                    skip = duplicate_ids(info)
+                    if skip and user_filter:
+                        log("your --match-filters would combine with y's as OR, "
+                            "so direct-file duplicates are not excluded")
+                    elif skip:
+                        cond = " & ".join(f"id!={quote_filter_value(i)}" for i in skip)
+                        args += ["--match-filters", cond]
+            code = subprocess.run(["yt-dlp", *args, *extra, "--", url]).returncode
+            status = status or code
     return status
 
 
