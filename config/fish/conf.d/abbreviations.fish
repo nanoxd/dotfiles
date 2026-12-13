@@ -52,4 +52,3 @@ if type -q cargo
 end
 
 type -q docker; and abbr -a dc docker compose
-type -q trash; and abbr -a rm trash

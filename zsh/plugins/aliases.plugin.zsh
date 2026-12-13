@@ -31,8 +31,6 @@ function tm() {
     session=$(tmux list-sessions -F "#{session_name}" 2>/dev/null | fzf --exit-0) &&  tmux $change -t "$session" || echo "No sessions found."
 }
 
-(( $+commands[trash] )) && alias rm='trash'
-
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
