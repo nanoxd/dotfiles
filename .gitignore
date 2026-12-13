@@ -18,6 +18,7 @@ config/*
 !config/zed/
 
 # Runtime state inside tracked tools
+config/fish/.allow_missing_command
 config/fish/fish_variables
 config/fish/fisher
 config/fish/functions/*
@@ -28,6 +29,9 @@ config/fish/conf.d/fzf.fish
 !config/fish/functions/gpc.fish
 !config/fish/functions/mkc.fish
 config/gh/hosts.yml
+config/herdr/.plugins.lock
+config/herdr/plugins.json
+config/herdr/plugins/
 config/herdr/release-notes.json
 config/herdr/session.json
 config/nvim/.netrwhist
@@ -53,6 +57,8 @@ pi/agent/trust.json
 pi/agent/models-store.json
 pi/agent/sessions/
 pi/agent/npm/
+pi/agent/extensions/orca-*.ts
+pi/agent/skills/
 pi/agent/**/*.jsonl
 
 # Local agent instructions
