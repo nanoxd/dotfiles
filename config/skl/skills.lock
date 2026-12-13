@@ -26,8 +26,8 @@ command = ["xcrun", "agent", "skills", "export", "{output}"]
 version_command = ["xcrun", "xcodebuild", "-version"]
 timeout = 30
 version = """
-Xcode 27.1
-Build version 27A9275"""
+Xcode 27.2
+Build version 27B52"""
 
 [sources.xcode.members]
 adopt-c-bounds-safety = "adopt-c-bounds-safety"
@@ -40,6 +40,7 @@ device-interaction = "device-interaction"
 modernize-tests = "modernize-tests"
 swiftui-specialist = "swiftui-specialist"
 swiftui-whats-new-27 = "swiftui-whats-new-27"
+xctrace = "xctrace"
 
 [sources.xcode.snapshots]
 adopt-c-bounds-safety = "13a4652fb74a004dab2203c598612a31e8a1c4277992669acf298690e6c441e9"
@@ -50,8 +51,9 @@ audit-xcode-security-settings = "31a2f29f9fc2959ded65ea47ce23fb2c7f6ac933a3151cf
 building-document-based-swiftui-applications = "8532083ea91314abc3f06b8edbf18a6a0d59328046702fc1cba28c784e55e94a"
 device-interaction = "9923206d88866e2398161842532200a7ae0f1fb915605539092536f13b6bf562"
 modernize-tests = "52ccc89d6a5cb220dcab6ade045ef7ba97751a60053d5d7fc624cd701a267eca"
-swiftui-specialist = "22b51f3efb947b71745e565a4f6351305760e85ac22a675bd2af49257e358711"
-swiftui-whats-new-27 = "eb693a59095df269bdcc9f045f6fc09bdab82fd50138ad97b3325cd8895d4b7d"
+swiftui-specialist = "8b3075794673ccf3a3dbef46e4e61d0c862ff6e63d74b0bbb5581bc408c0b224"
+swiftui-whats-new-27 = "7d1e2536c6f85a21dce48a5db4b069236f6755d9070b047bf082758b13b2c2dc"
+xctrace = "153d7515581f2254179e91ee552141c74e871255935bbafa9ce1964195c87cb"
 
 [sources.xcode-build]
 source = "avdlee/xcode-build-optimization-agent-skill"
