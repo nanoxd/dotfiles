@@ -35,8 +35,10 @@ Never commit secrets such as `config/gh/hosts.yml` or `aws/credentials`.
 - `hammerspoon/` – window management and Hyper-key app launching.
 - `config/karabiner/karabiner.json` – Caps Lock to Hyper/Escape and key
   layers. Edited directly (no Goku).
-- `config/skl/` – agent skills manifest. Edit `skills.toml`, run `skl sync`,
-  commit both it and `skills.lock`.
+- `config/skl/` – agent skills manifest. Edit `skills.toml`, run
+  `make -C ~/dev/bootstrap skills SKL_SYNC_FLAGS=` on the machine updating pins,
+  review the diff and commit both it and `skills.lock`. Use `skl lock check` to
+  validate pins offline.
 - `config/mise/` – tool versions (Node).
 - `pi/agent/` – Pi agent settings and extensions.
 - Smaller configs: `bat`, `bd`, `gh`, `herdr`, `starship.toml`, `stylua`, `zed`,
