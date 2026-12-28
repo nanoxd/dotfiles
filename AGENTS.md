@@ -9,6 +9,12 @@ here and is symlinked into place.
 
 ## Deployment
 
+For mise installs, update `deploy.tsv` as described in the README. Keep
+shared source paths compatible with legacy installs. Never run `dot link`
+over a migrated home.
+
+## Legacy deployment
+
 `.mappings` (TOML) lists the symlinks, applied with
 [`dot`](https://github.com/ubnt-intrepid/dot) (`cargo install dot`). Entries
 under `[general]` apply everywhere and `[darwin]` only on macOS. When adding a
