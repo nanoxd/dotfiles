@@ -58,6 +58,7 @@ return {
         component_separators = { ' ', ' ' },
         section_separators = { left = '', right = '' },
         icons_enabled = true,
+        disabled_filetypes = { statusline = { 'snacks_layout_box', 'snacks_picker_input', 'snacks_picker_list' } },
       },
       sections = {
         lualine_a = {

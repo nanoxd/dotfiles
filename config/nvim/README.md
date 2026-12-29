@@ -16,6 +16,24 @@ Rust editing also needs a Rust toolchain with `cargo`, `rustc`, and `rustfmt`. T
 
 Open `nvim` once and let the plugins install and the parsers compile. Then run `:MasonToolsInstall` if the machine should have language servers and formatters. Skip it on a server: only servers found on `PATH` are enabled, so editing works without them. Swift uses the `sourcekit-lsp` that ships with Xcode and formats with `swiftformat` (`brew install swiftformat`). Rustaceanvim owns the Rust language server, and emmylua_ls handles Lua (settings in `.emmyrc.json`). Python uses ty for types and Ruff for linting, import sorting, and formatting. ESLint and oxlint attach only in projects that configure them. JavaScript and TypeScript buffers get one server based on the nearest project markers: denols for Deno projects, the native TypeScript 7 server (`tsc --lsp`) when the project has no local TypeScript or a 7.x one, and ts_ls for projects pinned to older TypeScript.
 
+## Browsing a repository
+
+Space-e or `nvim .` opens the file tree. On screens of 110 columns or more it is a sidebar that stays open and previews each file in the main window as you move. On narrower ones it fills the screen, with the preview below, and closes when you open a file.
+
+| Key in the tree | Action |
+| --- | --- |
+| `j` / `k` | Move; the preview follows |
+| `l` or Enter / `h` | Open a file or folder / close the folder |
+| `/` | Filter the whole tree by path; Enter returns to the tree at the match |
+| Space-/ | Search file contents inside the folder under the cursor |
+| `]g` / `[g` | Next / previous file with Git changes |
+| `.` / Backspace | Make this folder the root / go up one level |
+| `H` / `I` | Toggle dotfiles / ignored files |
+| `Z` | Collapse everything |
+| Ctrl-V / Ctrl-S | Open in a vertical / horizontal split |
+| `a` `r` `m` `c` `d` | Add, rename, move, copy, delete |
+| `?` / `q` | Show every key / close |
+
 ## Rust, Blood, Spock and Semguard
 
 - **Rust**: rustaceanvim runs rust-analyzer, with Clippy on save through `cargo gc clippy` when `cargo-gc` is installed. crates.nvim completes and checks versions in `Cargo.toml`.
@@ -39,7 +57,8 @@ The leader is Space.
 | --- | --- |
 | Ctrl-P | Find files |
 | `\` | Search file contents |
-| Space-e | File explorer (oil; edit the buffer and `:w` to rename, move, or delete) |
+| Space-e | File tree with previews; press again to close (see below) |
+| Space-E | Edit the current folder as text (oil; `:w` applies renames, moves and deletes) |
 | Space-p | Yank history (`[y`/`]y` cycle after a put) |
 | Space-u | Undo tree |
 | Space-fm | Marks |
