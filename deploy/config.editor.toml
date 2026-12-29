@@ -1,0 +1,4 @@
+[dotfiles]
+"~/.config/nvim" = { source = "~/.dotfiles/config/nvim", mode = "symlink" }
+"~/.config/tmux/tmux.conf" = { source = "~/.dotfiles/config/tmux/tmux.conf", mode = "symlink" }
+"~/.config/starship.toml" = { source = "~/.dotfiles/config/starship.toml", mode = "symlink" }

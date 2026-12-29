@@ -9,15 +9,16 @@ Use the bootstrap checkout's `make dotfiles-plan` and `make dotfiles`.
 For a home already linked with dot, follow bootstrap's migration instructions
 instead. Running `dot link` after migration can move the new directories aside.
 
-`deploy.tsv` lists profiles, mode, source and destination relative to home.
-Separate the four columns with tabs. Use `all` for shared tools, `mac` for
-both Mac profiles, or comma-separated profile names. The worker and
-workstation profiles leave Omarchy shell and desktop defaults alone.
+The `deploy/` directory holds native mise configuration. The base file
+applies everywhere. Bootstrap selects the macos or omarchy environment,
+adds personal or workstation when requested, and shares editor settings
+between Macs and workstations. The gui layer covers personal and workstation.
 
-- `link` points a file or directory at this checkout.
-- `files` links individual Git-indexed files and leaves siblings local.
-- `seed` copies defaults once. Later edits stay local. Update the source
-  separately when a new default should apply to future installations.
+Keep one literal declaration per line using the spelling in these files.
+Bootstrap checks every destination before passing the declarations to mise.
+Use `symlink` for shared paths, `symlink-each` with `manifest = "git"` for
+mixed directories, and `copy` with `create_if_missing = true` for local defaults.
+Keep hooks and templates out of deployment files.
 
 ## Legacy setup
 

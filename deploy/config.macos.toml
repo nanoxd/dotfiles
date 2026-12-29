@@ -1,0 +1,13 @@
+[dotfiles]
+"~/.gitconfig" = { source = "~/.dotfiles/gitconfig", mode = "symlink" }
+"~/.bin" = { source = "~/.dotfiles/bin", mode = "symlink" }
+"~/.zsh" = { source = "~/.dotfiles/zsh", mode = "symlink" }
+"~/.zshrc" = { source = "~/.dotfiles/zshrc", mode = "symlink" }
+"~/.lldbinit" = { source = "~/.dotfiles/lldbinit", mode = "symlink" }
+"~/.config/fish" = { source = "~/.dotfiles/config/fish", mode = "symlink-each", manifest = "git" }
+"~/.config/mise/config.toml" = { source = "~/.dotfiles/config/mise/config.toml", mode = "copy", create_if_missing = true }
+"~/.config/skl" = { source = "~/.dotfiles/config/skl", mode = "symlink" }
+"~/.aws/config" = { source = "~/.dotfiles/aws/config", mode = "copy", create_if_missing = true }
+"~/.pi/agent/extensions" = { source = "~/.dotfiles/pi/agent/extensions", mode = "symlink-each", manifest = "git" }
+"~/.pi/agent/settings.json" = { source = "~/.dotfiles/pi/agent/settings.json", mode = "copy", create_if_missing = true }
+"~/.config/bd/config.yaml" = { source = "~/.dotfiles/config/bd/config.yaml", mode = "symlink" }

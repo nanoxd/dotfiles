@@ -1,0 +1,6 @@
+[dotfiles]
+"~/.gitattributes" = { source = "~/.dotfiles/gitattributes", mode = "symlink" }
+"~/.gitignore" = { source = "~/.dotfiles/gitignore", mode = "symlink" }
+"~/.config/stylua.toml" = { source = "~/.dotfiles/config/stylua.toml", mode = "symlink" }
+"~/.config/bat/config" = { source = "~/.dotfiles/config/bat/config", mode = "symlink" }
+"~/.config/gh/config.yml" = { source = "~/.dotfiles/config/gh/config.yml", mode = "copy", create_if_missing = true }

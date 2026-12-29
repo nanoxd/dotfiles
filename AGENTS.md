@@ -9,7 +9,7 @@ here and is symlinked into place.
 
 ## Deployment
 
-For mise installs, update `deploy.tsv` as described in the README. Keep
+For mise installs, update the native TOML files in `deploy/` as described in the README. Keep
 shared source paths compatible with legacy installs. Never run `dot link`
 over a migrated home.
 

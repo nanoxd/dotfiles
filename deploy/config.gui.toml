@@ -1,0 +1,2 @@
+[dotfiles]
+"~/.config/zed/settings.json" = { source = "~/.dotfiles/config/zed/settings.json", mode = "copy", create_if_missing = true }
