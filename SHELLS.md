@@ -6,7 +6,7 @@ User commands in `~/.bin` and `~/.local/bin` take precedence over Homebrew. Carg
 
 Install `mise` in `~/.local/bin` or through Homebrew. Run `mise install` to install the versions configured in `config/mise/config.toml`. The shells do not pin Node to a particular installation directory.
 
-The personal macOS profile seeds `~/.config/mise/conf.d/mas.toml` for the Mac App Store CLI. After `mise install`, a noninteractive Zsh login with a minimal PATH also needs the shim in `~/.local/bin`. If that path has no existing `mas`, run `ln -s "$HOME/.local/share/mise/shims/mas" "$HOME/.local/bin/mas"`. Check with `zsh -lc 'command -v mas && mas version'` and `fish -lc 'command -v mas && mas version'`.
+The personal macOS profile seeds `~/.config/mise/conf.d/mas.toml` for the Mac App Store CLI. Bootstrap's `BOOTSTRAP_PROFILE=personal make brew` with the mise backend links the shim into `~/.local/bin` for noninteractive Zsh logins. Check with `zsh -lc 'command -v mas && mas version'` and `fish -lc 'command -v mas && mas version'`.
 
 Starship, zoxide, eza, and trash are optional. In interactive sessions Fish reports a missing zoxide, eza, or mise on stderr and stays quiet for scripts. Create `~/.config/fish/.allow_missing_command` to suppress those notices.
 
