@@ -5,3 +5,4 @@
 "~/.config/rex" = { source = "~/.dotfiles/config/rex", mode = "symlink-each", manifest = "git" }
 "~/.config/karabiner/karabiner.json" = { source = "~/.dotfiles/config/karabiner/karabiner.json", mode = "copy", create_if_missing = true }
 "~/.config/herdr/config.toml" = { source = "~/.dotfiles/config/herdr/config.toml", mode = "copy", create_if_missing = true }
+"~/.config/mise/conf.d/mas.toml" = { source = "~/.dotfiles/config/mise/personal.toml", mode = "copy", create_if_missing = true }
