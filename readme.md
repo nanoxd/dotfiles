@@ -35,6 +35,8 @@ setup and `config/nvim/README.md` covers Neovim.
 
 ## Updating macOS tools
 
+Both Mac profiles link `~/.local/bin/zupg` to `~/.dotfiles/bin/zupg` so
+noninteractive Zsh logins can find it without loading `.zshrc`.
 Run `zupg` from any directory. It updates global mise tools within their
 configured versions and skips their Homebrew and Cargo copies. Homebrew
 still handles its other formulae and casks, including dependencies needed

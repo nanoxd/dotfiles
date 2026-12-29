@@ -1,6 +1,7 @@
 [dotfiles]
 "~/.gitconfig" = { source = "~/.dotfiles/gitconfig", mode = "symlink" }
 "~/.bin" = { source = "~/.dotfiles/bin", mode = "symlink" }
+"~/.local/bin/zupg" = { source = "~/.dotfiles/bin/zupg", mode = "symlink" }
 "~/.zsh" = { source = "~/.dotfiles/zsh", mode = "symlink" }
 "~/.zshrc" = { source = "~/.dotfiles/zshrc", mode = "symlink" }
 "~/.lldbinit" = { source = "~/.dotfiles/lldbinit", mode = "symlink" }
