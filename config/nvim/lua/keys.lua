@@ -60,14 +60,6 @@ map(
 map('x', '<CR>', 'an', { remap = true, desc = 'Expand selection to parent node' })
 map('x', '<BS>', 'in', { remap = true, desc = 'Shrink selection to child node' })
 
-vim.api.nvim_create_autocmd('FileType', {
-  group = vim.api.nvim_create_augroup('UserRustKeys', { clear = true }),
-  pattern = 'rust',
-  callback = function(event)
-    map('n', '<leader>r', '<cmd>RustLsp runnables<cr>', { buffer = event.buf, desc = 'Rust runnables', silent = true })
-  end,
-})
-
 -- Native diagnostics / quickfix
 map('n', '<leader>xw', function() vim.diagnostic.setqflist { open = true } end, { desc = 'Workspace diagnostics' })
 map('n', '<leader>xd', function()

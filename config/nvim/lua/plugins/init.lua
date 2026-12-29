@@ -59,12 +59,6 @@ return {
   },
 
   {
-    'mrcjkb/rustaceanvim',
-    version = '^9', -- Neovim 0.12+
-    lazy = false, -- This plugin is already lazy
-  },
-
-  {
     'stevearc/conform.nvim',
     opts = {
       formatters_by_ft = {
