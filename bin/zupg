@@ -42,7 +42,7 @@ def upgrade_brew(tools):
         mapping = root / "provisioning/tools/homebrew.json"
         aliases = json.loads(mapping.read_text()) if mapping.is_file() else FORMULAE
         formulae = {aliases.get(tool, tool).split("/")[-1] for tool in tools}
-        casks = tools & {"arbitre"}
+        casks = tools & {"arbitre", "tuist"}
         for key, flag, skip in (("formulae", "--formula", formulae), ("casks", "--cask", casks)):
             names = [item["name"] for item in outdated[key]
                      if not item.get("pinned") and item["name"].split("/")[-1] not in skip]

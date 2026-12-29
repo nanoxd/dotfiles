@@ -50,14 +50,14 @@ class UpgradeTests(unittest.TestCase):
     def test_mixed_ownership(self):
         tools = {tool: [{"version": "1.2.3"}] for tool in (
             "bun", "mas", "delta", "pi", "task", "tree-sitter", "github:nanoxd/skl",
-            "github:hatoo/oha", "github:pemistahl/grex", "arbitre", "cargo:proximity-sort")}
+            "github:hatoo/oha", "github:pemistahl/grex", "arbitre", "tuist", "cargo:proximity-sort")}
         tools["fzf"] = [{"version": "system"}]
         formulae = [{"name": name} for name in (
             "oven-sh/bun/bun", "mas", "git-delta", "pi-coding-agent", "go-task",
             "tree-sitter-cli", "nanoxd/skl/skl", "oha", "grex", "fzf", "git")]
         formulae.append({"name": "fish", "pinned": True})
         calls = self.invoke(tools, formulae, [
-            {"name": "arbitre"}, {"name": "ghostty"}, {"name": "zed", "pinned": True}],
+            {"name": "arbitre"}, {"name": "tuist"}, {"name": "ghostty"}, {"name": "zed", "pinned": True}],
             "proximity-sort v1.0.0:\n    proximity-sort\nother v2.1.0:\n    other\nlocal v1.0.0 (/src):")
         self.assertEqual(calls, [
             "mise upgrade --global", "mise ls --global --json",
