@@ -1,43 +1,97 @@
-#!/usr/bin/env fish
+#!/usr/bin/python3
+"""Update macOS tools from the user's global configuration."""
 
-function color_echo
-  echo -n -s (set_color $argv[1]) $argv[2..-1] (set_color normal)
-end
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
 
-function pretty_print
-  echo
-  color_echo green "🔈 " $argv
-  echo
-end
 
-switch (uname)
-case Darwin
-case '*'
-  echo 'You must use this on macOS'
-  exit 1
-end
+# Bootstrap's mise names that differ from Homebrew's package names.
+FORMULAE = {
+    "delta": "git-delta",
+    "task": "go-task",
+    "tree-sitter": "tree-sitter-cli",
+    "pi": "pi-coding-agent",
+    "github:pemistahl/grex": "grex",
+    "github:hatoo/oha": "oha",
+    "github:nanoxd/skl": "skl",
+}
 
-# Update Brew
-if command -v brew >/dev/null
-  pretty_print "Updating Homebrew"
-  brew update
-  brew upgrade
-  brew cleanup --prune-prefix
-end
 
-# Update MAS
-if command -v mas >/dev/null
-  pretty_print "Updating MAS"
-  mas upgrade
-end
+def run(*args, **kwargs):
+    print("\n🔈", *args, flush=True)
+    subprocess.run(args, check=True, **kwargs)
 
-if command -v rustup >/dev/null
-  pretty_print "Updating Rust"
-  rustup self update
-  rustup update
-end
 
-if command -v cargo-install-update >/dev/null
-  pretty_print "Updating Crates"
-  cargo install-update -a
-end
+def output(*args):
+    return subprocess.check_output(args, text=True)
+
+
+def upgrade_brew(tools):
+    run("brew", "update")
+    if not tools:
+        run("brew", "upgrade")
+    else:
+        outdated = json.loads(output("brew", "outdated", "--json=v2"))
+        formulae = {FORMULAE.get(tool, tool) for tool in tools}
+        casks = tools & {"arbitre"}
+        for key, flag, skip in (("formulae", "--formula", formulae), ("casks", "--cask", casks)):
+            names = [item["name"] for item in outdated[key]
+                     if not item.get("pinned") and item["name"].split("/")[-1] not in skip]
+            # No names would upgrade the entire category. Homebrew can also
+            # reinstall outdated dependants outside the explicit list.
+            if names:
+                run("brew", "upgrade", flag, *names,
+                    env=dict(os.environ, HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK="1"))
+    run("brew", "cleanup", "--prune-prefix")
+
+
+def upgrade_crates(tools):
+    managed = {name.removeprefix("cargo:") for name in tools}
+    if not managed:
+        run("cargo", "install-update", "-a")
+        return
+    # Only registry installs have a plain "name vX.Y.Z:" header. Leave
+    # git/path installs alone, as cargo install-update -a does by default.
+    installed = output("cargo", "install", "--list")
+    crates = re.findall(r"^([\w-]+) v\S+:$", installed, re.MULTILINE)
+    remaining = [name for name in crates if name not in managed]
+    if remaining:
+        run("cargo", "install-update", *remaining)
+
+
+def main():
+    if sys.platform != "darwin":
+        sys.exit("You must use this on macOS")
+    os.chdir(Path.home())
+    tools = set()
+    if shutil.which("mise"):
+        run("mise", "upgrade", "--global")
+        selections = json.loads(output("mise", "ls", "--global", "--json"))
+        if not isinstance(selections, dict):
+            sys.exit("Unexpected mise inventory. Stopping before native upgrades.")
+        tools = {name for name, rows in selections.items()
+                 if any(row["version"] != "system" for row in rows)}
+
+    if shutil.which("brew"):
+        upgrade_brew(tools)
+    if "mas" in tools:
+        run("mise", "exec", "--", "mas", "upgrade")
+    elif shutil.which("mas"):
+        run("mas", "upgrade")
+    if shutil.which("rustup"):
+        # Without a toolchain argument this also updates rustup itself.
+        run("rustup", "update")
+    if shutil.which("cargo-install-update"):
+        upgrade_crates(tools)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as error:
+        sys.exit(error.returncode)

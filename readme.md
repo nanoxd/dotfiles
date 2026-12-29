@@ -32,3 +32,14 @@ mise install
 `.mappings` lists every symlink. `config/` becomes `~/.config`, and
 `.gitignore` opts in the tools that are tracked there. `SHELLS.md` covers shell
 setup and `config/nvim/README.md` covers Neovim.
+
+## Updating macOS tools
+
+Run `zupg` from any directory. It updates global mise tools within their
+configured versions and skips their Homebrew and Cargo copies. Homebrew
+still handles its other formulae and casks, including dependencies needed
+by those packages. With no global mise tools, it uses the normal native
+upgrades. It also updates App Store apps and Rust when available.
+
+Run `/usr/bin/python3 -B tests/test_zupg.py` on macOS to check the upgrade
+commands with temporary homes and fake package managers.
