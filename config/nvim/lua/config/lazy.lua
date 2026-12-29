@@ -23,14 +23,15 @@ require('lazy').setup {
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
   install = { colorscheme = { 'kanagawa' } },
-  checker = { enabled = true },
+  -- Update on purpose with `:Lazy update`; no background fetches or notices.
+  checker = { enabled = false },
   change_detection = {
     notify = false,
   },
   performance = {
     rtp = {
       -- Oil replaces netrw, and blink.pairs highlights matching pairs.
-      disabled_plugins = { 'gzip', 'matchparen', 'netrwPlugin', 'tarPlugin', 'tutor', 'zipPlugin' },
+      disabled_plugins = { 'matchparen', 'netrwPlugin', 'tutor' },
     },
   },
 }

@@ -7,8 +7,6 @@ opt.updatetime = 100
 opt.splitbelow = true -- Horizontal splits will automatically be below
 opt.splitright = true -- Vertical splits will be to the right
 opt.winwidth = 84
-opt.winheight = 10
-opt.winminheight = 10
 
 -- Whitespace
 opt.list = true -- Show invisible characters
@@ -21,9 +19,8 @@ opt.shiftwidth = 2
 opt.softtabstop = 2
 opt.expandtab = true
 
--- Turn off swap files
-opt.writebackup = false
-opt.swapfile = false
+-- Crash safety: 'swapfile' and 'writebackup' keep their defaults, so a dropped SSH
+-- session or a failed write is recoverable. Swap files live in stdpath('state')/swap.
 -- Persistent undo, stored in the default stdpath('state')/undo
 opt.undofile = true
 
