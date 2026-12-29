@@ -42,8 +42,9 @@ return {
   },
 
   -- Tools
-  'kevinhwang91/nvim-bqf', -- Make QuickFix better
-  'lambdalisue/vim-suda', -- Sudo support in nvim
+  { 'kevinhwang91/nvim-bqf', ft = 'qf' }, -- Make QuickFix better
+  { 'lambdalisue/vim-suda', cmd = { 'SudaRead', 'SudaWrite' } }, -- Sudo support in nvim
+  { 'folke/lazydev.nvim', ft = 'lua', opts = {} }, -- Neovim API completion for Lua
   'tpope/vim-fugitive', -- Git for Vim
   {
     'MagicDuck/grug-far.nvim',
@@ -55,12 +56,6 @@ return {
         desc = 'Search and Replace',
       },
     },
-  },
-
-  {
-    'mrcjkb/rustaceanvim',
-    version = '^9', -- Neovim 0.12+
-    lazy = false, -- This plugin is already lazy
   },
 
   {
@@ -82,12 +77,22 @@ return {
         css = { 'prettierd', 'prettier', stop_after_first = true },
         html = { 'prettierd', 'prettier', stop_after_first = true },
       },
-      format_on_save = {
-        -- These options will be passed to conform.format()
-        timeout_ms = 500,
-        lsp_format = 'fallback',
-      },
+      format_on_save = function()
+        if vim.g.disable_autoformat then return end
+        return { timeout_ms = 1000, lsp_format = 'fallback' }
+      end,
     },
     event = { 'BufWritePre' },
+    cmd = 'ConformInfo',
+    keys = {
+      {
+        '<leader>tf',
+        function()
+          vim.g.disable_autoformat = not vim.g.disable_autoformat
+          vim.notify('Format on save ' .. (vim.g.disable_autoformat and 'off' or 'on'))
+        end,
+        desc = 'Toggle format on save',
+      },
+    },
   },
 }

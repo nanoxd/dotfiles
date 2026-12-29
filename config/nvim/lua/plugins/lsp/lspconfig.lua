@@ -1,10 +1,7 @@
 return {
   'neovim/nvim-lspconfig',
   event = { 'BufReadPre', 'BufNewFile' },
-  dependencies = {
-    'mason-org/mason.nvim',
-    'mason-org/mason-lspconfig.nvim',
-  },
+  dependencies = { 'mason-org/mason.nvim' }, -- Puts Mason's binaries on PATH
   config = function()
     -- Set capabilities for all servers (blink.cmp handles this)
     vim.lsp.config('*', {
@@ -67,7 +64,6 @@ return {
 
     -- Swift's server ships with Xcode rather than Mason. Leave C and C++ to clangd.
     vim.lsp.config('sourcekit', { filetypes = { 'swift', 'objc', 'objcpp' } })
-    vim.lsp.enable 'sourcekit'
 
     -- Upstream oxlint attaches without a root when no config is found. Only lint projects
     -- that opt in, so it never doubles up with ESLint.
@@ -80,31 +76,42 @@ return {
       end,
     })
 
-    require('mason-lspconfig').setup {
-      ensure_installed = {
-        'tsc',
-        'ts_ls',
-        'html',
-        'cssls',
-        'tailwindcss',
-        'emmylua_ls',
-        'rust_analyzer',
-        'ruff',
-        'ty',
-        'eslint',
-        'oxlint',
-        'denols',
-      },
-      -- rustaceanvim starts and configures its own Rust client.
-      -- emmylua_ls replaces lua_ls, so skip a leftover lua_ls install.
-      automatic_enable = { exclude = { 'rust_analyzer', 'lua_ls' } },
+    -- Enable only the servers this machine has, so a bare host opens files without errors.
+    -- Rust is absent because rustaceanvim runs its own client.
+    -- The Spock plugin enables its own server too.
+    local servers = {
+      blood = 'blood',
+      cssls = 'vscode-css-language-server',
+      denols = 'deno',
+      emmylua_ls = 'emmylua_ls',
+      eslint = 'vscode-eslint-language-server',
+      html = 'vscode-html-language-server',
+      oxlint = 'oxlint',
+      ruff = 'ruff',
+      sourcekit = 'sourcekit-lsp',
+      tailwindcss = 'tailwindcss-language-server',
+      ts_ls = 'typescript-language-server',
+      ty = 'ty',
     }
+    local function enable_servers()
+      for server, bin in pairs(servers) do
+        if vim.fn.executable(bin) == 1 then vim.lsp.enable(server) end
+      end
+      vim.lsp.enable 'tsc' -- Its root_dir already checks for a TypeScript 7 binary
+    end
+    enable_servers()
+    vim.api.nvim_create_autocmd('User', {
+      group = vim.api.nvim_create_augroup('UserLspEnable', { clear = true }),
+      pattern = 'MasonToolsUpdateCompleted',
+      callback = enable_servers,
+    })
 
     -- Diagnostic config with signs
     vim.diagnostic.config {
       severity_sort = true,
       -- Full messages under the cursor line only, signs everywhere else.
-      virtual_lines = { current_line = true },
+      -- Wrap long ones instead of running off a narrow screen.
+      virtual_lines = { current_line = true, overflow = 'wrap' },
       float = { source = true },
       signs = {
         text = {
@@ -158,9 +165,6 @@ return {
         keymap.set('n', '<leader>rs', '<cmd>lsp restart<CR>', opts)
 
         vim.lsp.codelens.enable(true, { bufnr = ev.buf })
-
-        -- nvim-highlight-colors already draws swatches in every filetype.
-        vim.lsp.document_color.enable(false, { bufnr = ev.buf })
 
         local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
         if client:supports_method('textDocument/inlayHint', ev.buf) then

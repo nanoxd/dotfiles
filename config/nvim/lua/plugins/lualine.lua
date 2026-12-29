@@ -100,6 +100,11 @@ return {
           },
         },
         lualine_x = {
+          -- Say which machine this is when editing over SSH.
+          {
+            'hostname',
+            cond = function() return vim.env.SSH_CONNECTION ~= nil end,
+          },
           {
             'fileformat',
             icons_enabled = true,

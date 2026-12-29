@@ -1,10 +1,7 @@
 return {
   'saghen/blink.cmp',
   lazy = false,
-  dependencies = {
-    'rafamadriz/friendly-snippets',
-    { 'folke/lazydev.nvim', ft = 'lua', opts = {} },
-  },
+  dependencies = { 'rafamadriz/friendly-snippets' },
 
   version = '1.*',
 
@@ -21,13 +18,8 @@ return {
     signature = { enabled = true },
 
     sources = {
-      default = {
-        'lazydev',
-        'lsp',
-        'path',
-        'snippets',
-        'buffer',
-      },
+      default = { 'lsp', 'path', 'snippets', 'buffer' },
+      per_filetype = { lua = { inherit_defaults = true, 'lazydev' } },
       providers = {
         lazydev = {
           name = 'LazyDev',
