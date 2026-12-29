@@ -1,4 +1,37 @@
 -- Parsers and queries for Neovim's native Treesitter highlighting.
+local parsers = {
+  'bash',
+  'c',
+  'comment', -- Highlights TODO, FIXME and friends inside comments
+  'css',
+  'diff',
+  'dockerfile',
+  'fish',
+  'git_config',
+  'git_rebase',
+  'gitcommit',
+  'gitignore',
+  'html',
+  'javascript',
+  'json',
+  'just',
+  'kotlin',
+  'lua',
+  'markdown',
+  'markdown_inline',
+  'python',
+  'rust',
+  'sql',
+  'ssh_config',
+  'swift',
+  'toml',
+  'tsx',
+  'typescript',
+  'yaml',
+}
+
+local install_dir = vim.fn.stdpath 'data' .. '/site'
+
 return {
   'nvim-treesitter/nvim-treesitter',
   branch = 'main',
@@ -7,30 +40,20 @@ return {
     { 'nvim-treesitter/nvim-treesitter-textobjects', branch = 'main' },
     'windwp/nvim-ts-autotag',
   },
-  build = ':TSUpdate',
-  config = function()
+  -- Compile parsers when the plugin is installed or updated, never while opening a file.
+  -- After adding a parser above, run `:Lazy build nvim-treesitter`.
+  build = function()
+    if vim.fn.executable 'tree-sitter' == 0 then
+      vim.notify('tree-sitter CLI not found; keeping the parsers already installed', vim.log.levels.WARN)
+      return
+    end
     local treesitter = require 'nvim-treesitter'
-    treesitter.setup { install_dir = vim.fn.stdpath 'data' .. '/site' }
-    treesitter.install {
-      'bash',
-      'c',
-      'css',
-      'dockerfile',
-      'gitignore',
-      'html',
-      'javascript',
-      'json',
-      'lua',
-      'markdown',
-      'markdown_inline',
-      'python',
-      'rust',
-      'swift',
-      'toml',
-      'tsx',
-      'typescript',
-    }
-
+    treesitter.setup { install_dir = install_dir }
+    treesitter.install(parsers):wait(300000)
+    treesitter.update():wait(300000)
+  end,
+  config = function()
+    require('nvim-treesitter').setup { install_dir = install_dir }
     vim.api.nvim_create_autocmd('FileType', {
       group = vim.api.nvim_create_augroup('UserTreesitter', { clear = true }),
       callback = function(event)

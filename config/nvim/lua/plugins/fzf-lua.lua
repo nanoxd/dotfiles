@@ -8,7 +8,13 @@ return {
     { '\\', '<cmd>FzfLua live_grep<cr>', desc = 'Grep in directory' },
     { '<leader>:', '<cmd>FzfLua command_history<cr>', desc = 'Command History' },
     { '<leader>fc', '<cmd>FzfLua grep_cword<cr>', desc = 'Find string under cursor in cwd' },
-    { '<leader>ft', '<cmd>TodoFzfLua<cr>', desc = 'Find TODOs' },
+    {
+      '<leader>ft',
+      function()
+        require('fzf-lua').grep { search = [[\b(TODO|FIXME|FIX|BUG|HACK|WARN|XXX|PERF|NOTE)\b:]], no_esc = true }
+      end,
+      desc = 'Find TODOs',
+    },
     { '<leader>fr', '<cmd>FzfLua resume<cr>', desc = 'Resume last picker' },
     { '<leader>fh', '<cmd>FzfLua helptags<cr>', desc = 'Help tags' },
   },
