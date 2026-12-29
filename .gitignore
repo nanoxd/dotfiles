@@ -1,5 +1,4 @@
-# ~/.config is symlinked here and apps write runtime state and credentials
-# into it. Ignore everything and opt tracked tools back in.
+# Allowlist config sources. Mixed directories may contain local state.
 config/*
 !config/bat/
 !config/bd/

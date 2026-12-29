@@ -9,19 +9,8 @@ here and is symlinked into place.
 
 ## Deployment
 
-For mise installs, update the native TOML files in `deploy/` as described in the README. Keep
-shared source paths compatible with legacy installs. Never run `dot link`
-over a migrated home.
-
-## Legacy deployment
-
-`.mappings` (TOML) lists the symlinks, applied with
-[`dot`](https://github.com/ubnt-intrepid/dot) (`cargo install dot`). Entries
-under `[general]` apply everywhere and `[darwin]` only on macOS. When adding a
-file that lives at a new home-directory path, add it to `.mappings`.
-
-`config/` is linked as the whole of `~/.config`, so every app on the machine
-writes into this repo. `.gitignore` ignores `config/*` and opts tracked tools
+Update the native TOML files in `deploy/` as described in the README.
+Keep `~/.config` a real directory. `.gitignore` ignores `config/*` and opts tracked tools
 back in with `!config/<tool>/`. To track a new tool, add its allowlist line and
 ignore any runtime state, logs, or credentials it writes beside its config.
 Never commit secrets such as `config/gh/hosts.yml` or `aws/credentials`.
