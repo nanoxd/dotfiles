@@ -36,7 +36,8 @@ commands with temporary homes and fake package managers.
 ## Personal Mac history
 
 After personal deployment, run `make dotfiles-history` from bootstrap to start
-a local watcher for Zed settings and Karabiner configuration. Close both apps
+mise’s built-in `history-watch` service for Zed settings and Karabiner configuration.
+Use `~/.bin/dot-history services status` to check it. Close both apps
 before restoring settings. The wrapper uses a separate mise data directory
 under `~/.local/share/bootstrap/dot-history`. These snapshots are local plaintext.
 Keep credentials out of both files.

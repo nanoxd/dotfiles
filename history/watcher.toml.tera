@@ -1,0 +1,10 @@
+[bootstrap.services.mise-history]
+builtin = "history-watch"
+working_directory = "/"
+
+# Service environment values are literal. Render absolute paths before applying.
+[bootstrap.services.mise-history.environment]
+{% for key in ["CONFIG", "SYSTEM_CONFIG", "DATA", "CACHE", "STATE"] %}
+MISE_{{ key }}_DIR = {{ get_env(name="MISE_" ~ key ~ "_DIR") | json_encode }}
+{% endfor %}
+MISE_AUTO_ENV = "false"

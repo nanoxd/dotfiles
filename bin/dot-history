@@ -4,8 +4,12 @@ set -eu
 umask 077
 cd /
 root="$HOME/.local/share/bootstrap/dot-history"
+command=(dot)
+if [ "${1:-}" = services ]; then
+  command=(bootstrap)
+fi
 exec env -i HOME="$HOME" PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" \
   SSH_AUTH_SOCK="${SSH_AUTH_SOCK:-}" MISE_CONFIG_DIR="$root/config" \
   MISE_SYSTEM_CONFIG_DIR="$root/system" MISE_DATA_DIR="$root/data" \
   MISE_CACHE_DIR="$root/cache" MISE_STATE_DIR="$root/state" \
-  MISE_AUTO_ENV=false MISE_SELF_UPDATE_AVAILABLE=0 mise dot "$@"
+  MISE_AUTO_ENV=false MISE_SELF_UPDATE_AVAILABLE=0 mise "${command[@]}" "$@"

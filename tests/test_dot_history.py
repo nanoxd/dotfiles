@@ -1,7 +1,6 @@
 """Exercise the installed mise CLI without using any real settings or remote."""
 import os
 from pathlib import Path
-import plistlib
 import shutil
 import subprocess
 import tempfile
@@ -31,9 +30,10 @@ class History(unittest.TestCase):
                 file.parent.mkdir(parents=True, exist_ok=True)
                 file.write_text("{}")
             dot("apply")
-            plist = home / "Library/LaunchAgents/dev.nanoxd.dot-history.plist"
-            self.assertEqual(plistlib.loads(plist.read_bytes())["ProgramArguments"],
-                             [str(home / ".dotfiles/bin/dot-history"), "watch"])
+            service = (root / "conf.d/watcher.toml").read_text()
+            self.assertIn('builtin = "history-watch"', service)
+            self.assertIn(f'MISE_STATE_DIR = "{root.parent}/state"', service)
+            run(repo / "bin/dot-history", "services", "apply", "--dry-run", "mise-history")
             zed.write_text('{"font_size":14}')
             dot("watch", "--once")
             dot("rollback", "-y", zed)
