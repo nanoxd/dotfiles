@@ -30,7 +30,7 @@ Never commit secrets such as `config/gh/hosts.yml` or `aws/credentials`.
 
 - `config/fish/` – primary shell. `zshrc` and `zsh/` are kept working as a
   second shell. `SHELLS.md` documents how both set up PATH and mise.
-- `config/nvim/` – Neovim 0.12+ with Lazy, Mason and fzf-lua. See its README.
+- `config/nvim/` – Neovim 0.13+ with Lazy, Mason and fzf-lua. See its README.
 - `config/tmux/` – tmux config (XDG path) with TPM plugins in `~/.tmux/plugins`.
   `C-h/j/k/l` hand off between Neovim splits and tmux panes through `is_vim`
   here and `lua/keys.lua` in Neovim.
