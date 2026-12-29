@@ -1,0 +1,11 @@
+#!/bin/bash
+# Keep checkpoints and origin settings out of both the deployment and tool configs.
+set -eu
+umask 077
+cd /
+root="$HOME/.local/share/bootstrap/dot-history"
+exec env -i HOME="$HOME" PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" \
+  SSH_AUTH_SOCK="${SSH_AUTH_SOCK:-}" MISE_CONFIG_DIR="$root/config" \
+  MISE_SYSTEM_CONFIG_DIR="$root/system" MISE_DATA_DIR="$root/data" \
+  MISE_CACHE_DIR="$root/cache" MISE_STATE_DIR="$root/state" \
+  MISE_AUTO_ENV=false MISE_SELF_UPDATE_AVAILABLE=0 mise dot "$@"

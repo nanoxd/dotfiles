@@ -1,0 +1,4 @@
+[dotfiles]
+"~/.config/zed/settings.json" = { mode = "track" }
+"~/.config/karabiner/karabiner.json" = { mode = "track" }
+"~/Library/LaunchAgents/dev.nanoxd.dot-history.plist" = { mode = "template", source = "~/.dotfiles/history/watcher.plist.tera", create_if_missing = true }
