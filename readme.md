@@ -32,3 +32,26 @@ upgrades. It also updates App Store apps and Rust when available.
 
 Run `/usr/bin/python3 -B tests/test_zupg.py` on macOS to check the upgrade
 commands with temporary homes and fake package managers.
+
+## Personal Mac history
+
+After personal deployment, run `make dotfiles-history` from bootstrap to start
+a local watcher for Zed settings and Karabiner configuration. Close both apps
+before restoring settings. The wrapper uses a separate mise data directory
+under `~/.local/share/bootstrap/dot-history`. These snapshots are local plaintext.
+Keep credentials out of both files.
+
+```sh
+~/.bin/dot-history history
+~/.bin/dot-history rollback --dry-run ~/.config/zed/settings.json
+~/.bin/dot-history rollback ~/.config/zed/settings.json
+~/.bin/dot-history undo
+```
+
+There is no default remote. Review all past snapshots before connecting a
+dedicated private repository. Even manual mode publishes on first connection.
+After connecting with `~/.bin/dot-history origin set "$PRIVATE_URL" --sync manual`,
+use `~/.bin/dot-history sync` to exchange checkpoints and
+`~/.bin/dot-history pull` to apply incoming edits. Never use the dotfiles
+repository as the history destination. Run `python3 -B tests/test_dot_history.py`
+to exercise rollback, undo and local sync in a disposable home.
