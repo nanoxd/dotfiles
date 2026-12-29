@@ -1,6 +1,7 @@
 -- Parsers and queries for Neovim's native Treesitter highlighting.
 local parsers = {
   'bash',
+  'blood',
   'c',
   'comment', -- Highlights TODO, FIXME and friends inside comments
   'css',
@@ -30,6 +31,17 @@ local parsers = {
   'yaml',
 }
 
+-- Blood is not in nvim-treesitter's list yet. Its queries live in queries/blood here because
+-- the ones shipped with the grammar are written for Zed.
+local function register_blood()
+  require('nvim-treesitter.parsers').blood = {
+    install_info = {
+      url = 'https://github.com/anomalyco/tree-sitter-blood',
+      revision = '53868306130cb4039580b2d12bf9d57684f93ab8',
+    },
+  }
+end
+
 local install_dir = vim.fn.stdpath 'data' .. '/site'
 
 return {
@@ -42,6 +54,13 @@ return {
   },
   -- Compile parsers when the plugin is installed or updated, never while opening a file.
   -- After adding a parser above, run `:Lazy build nvim-treesitter`.
+  init = function()
+    vim.api.nvim_create_autocmd('User', {
+      group = vim.api.nvim_create_augroup('UserParsers', { clear = true }),
+      pattern = 'TSUpdate',
+      callback = register_blood,
+    })
+  end,
   build = function()
     if vim.fn.executable 'tree-sitter' == 0 then
       vim.notify('tree-sitter CLI not found; keeping the parsers already installed', vim.log.levels.WARN)
@@ -60,7 +79,9 @@ return {
         local filetype = vim.bo[event.buf].filetype
         local language = vim.treesitter.language.get_lang(filetype)
         -- Keep ordinary filetype behavior for buffers without an installed parser.
-        if not language or not pcall(vim.treesitter.language.add, language) then return end
+        if not language then return end
+        local ok, added = pcall(vim.treesitter.language.add, language)
+        if not (ok and added) then return end
         if vim.treesitter.query.get(language, 'highlights') then vim.treesitter.start(event.buf, language) end
         if vim.treesitter.query.get(language, 'folds') then
           vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'

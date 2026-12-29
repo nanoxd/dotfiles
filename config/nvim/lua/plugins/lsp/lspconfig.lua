@@ -78,7 +78,9 @@ return {
 
     -- Enable only the servers this machine has, so a bare host opens files without errors.
     -- Rust is absent because rustaceanvim runs its own client.
+    -- The Spock plugin enables its own server too.
     local servers = {
+      blood = 'blood',
       cssls = 'vscode-css-language-server',
       denols = 'deno',
       emmylua_ls = 'emmylua_ls',

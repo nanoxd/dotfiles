@@ -11,7 +11,7 @@ vim.api.nvim_create_autocmd('FileType', {
 
 vim.api.nvim_create_autocmd('FileType', {
   group = vim.api.nvim_create_augroup('UserIndentation', { clear = true }),
-  pattern = 'rust',
+  pattern = { 'blood', 'rust', 'spock' },
   callback = function()
     vim.bo.expandtab = true
     vim.bo.tabstop = 4
