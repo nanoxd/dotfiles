@@ -33,14 +33,19 @@ local parsers = {
 
 -- Blood is not in nvim-treesitter's list yet. Its queries live in queries/blood here because
 -- the ones shipped with the grammar are written for Zed.
-local function register_blood()
-  require('nvim-treesitter.parsers').blood = {
-    install_info = {
-      url = 'https://github.com/anomalyco/tree-sitter-blood',
-      revision = '53868306130cb4039580b2d12bf9d57684f93ab8',
-    },
-  }
-end
+-- Register it while this file loads: on a new machine the build below runs before `init`.
+vim.api.nvim_create_autocmd('User', {
+  group = vim.api.nvim_create_augroup('UserParsers', { clear = true }),
+  pattern = 'TSUpdate',
+  callback = function()
+    require('nvim-treesitter.parsers').blood = {
+      install_info = {
+        url = 'https://github.com/anomalyco/tree-sitter-blood',
+        revision = '53868306130cb4039580b2d12bf9d57684f93ab8',
+      },
+    }
+  end,
+})
 
 local install_dir = vim.fn.stdpath 'data' .. '/site'
 
@@ -54,13 +59,6 @@ return {
   },
   -- Compile parsers when the plugin is installed or updated, never while opening a file.
   -- After adding a parser above, run `:Lazy build nvim-treesitter`.
-  init = function()
-    vim.api.nvim_create_autocmd('User', {
-      group = vim.api.nvim_create_augroup('UserParsers', { clear = true }),
-      pattern = 'TSUpdate',
-      callback = register_blood,
-    })
-  end,
   build = function()
     if vim.fn.executable 'tree-sitter' == 0 then
       vim.notify('tree-sitter CLI not found; keeping the parsers already installed', vim.log.levels.WARN)
