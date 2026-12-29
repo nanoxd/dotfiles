@@ -10,8 +10,9 @@ import subprocess
 import sys
 
 
-# Bootstrap's mise names that differ from Homebrew's package names.
+# Compatibility with machines that do not have a current bootstrap checkout.
 FORMULAE = {
+    "aqua:neovim/neovim": "neovim",
     "delta": "git-delta",
     "task": "go-task",
     "tree-sitter": "tree-sitter-cli",
@@ -37,7 +38,10 @@ def upgrade_brew(tools):
         run("brew", "upgrade")
     else:
         outdated = json.loads(output("brew", "outdated", "--json=v2"))
-        formulae = {FORMULAE.get(tool, tool) for tool in tools}
+        root = Path(os.getenv("BOOTSTRAP_DIR") or Path.home() / "dev/bootstrap")
+        mapping = root / "provisioning/tools/homebrew.json"
+        aliases = json.loads(mapping.read_text()) if mapping.is_file() else FORMULAE
+        formulae = {aliases.get(tool, tool).split("/")[-1] for tool in tools}
         casks = tools & {"arbitre"}
         for key, flag, skip in (("formulae", "--formula", formulae), ("casks", "--cask", casks)):
             names = [item["name"] for item in outdated[key]

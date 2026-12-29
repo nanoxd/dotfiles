@@ -24,9 +24,13 @@ esac
 
 @unittest.skipUnless(sys.platform == "darwin", "macOS only")
 class UpgradeTests(unittest.TestCase):
-    def invoke(self, tools=None, formulae=(), casks=(), crates="", failure=False):
+    def invoke(self, tools=None, formulae=(), casks=(), crates="", failure=False, aliases=None):
         with tempfile.TemporaryDirectory() as scratch:
             home = Path(scratch).resolve()
+            if aliases is not None:
+                mapping = home / "dev/bootstrap/provisioning/tools/homebrew.json"
+                mapping.parent.mkdir(parents=True)
+                mapping.write_text(json.dumps(aliases))
             project = home / "project"
             project.mkdir()
             commands = ["brew", "mas", "rustup", "cargo-install-update", "cargo"]
@@ -66,6 +70,12 @@ class UpgradeTests(unittest.TestCase):
         calls = self.invoke({"bun": [{"version": "1.5.0"}]}, [{"name": "bun"}])
         self.assertFalse(any(cmd.startswith(("brew upgrade", "cargo install-update")) for cmd in calls))
         self.assertIn("mas upgrade", calls)
+
+    def test_bootstrap_mapping_handles_tapped_formulae(self):
+        calls = self.invoke({"github:example/tool": [{"version": "2"}]},
+                            [{"name": "org/tap/client"}, {"name": "git"}],
+                            aliases={"github:example/tool": "org/tap/client"})
+        self.assertIn("brew upgrade --formula git", calls)
 
     def test_native(self):
         self.assertEqual(self.invoke(), [
