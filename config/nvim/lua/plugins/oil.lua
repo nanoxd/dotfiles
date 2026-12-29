@@ -7,6 +7,14 @@ return {
   ---@type oil.SetupOpts
   opts = {
     skip_confirm_for_simple_edits = true,
+    keymaps = {
+      -- Keep window navigation and the file picker working inside the explorer.
+      ['<C-h>'] = false,
+      ['<C-l>'] = false,
+      ['<C-p>'] = false,
+      ['gp'] = 'actions.preview',
+      ['gR'] = 'actions.refresh',
+    },
     view_options = {
       is_always_hidden = function(name) return name == '.DS_Store' end,
     },

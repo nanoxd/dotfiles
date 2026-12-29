@@ -11,7 +11,6 @@ vim.cmd [[cnoreabbrev <expr> w!! getcmdtype() == ':' && getcmdline() == 'w!!' ? 
 
 map('n', 'gV', '`[v`]', { desc = 'Highlight last inserted text' })
 map('n', 'vv', '<C-w>v', { desc = 'Vertical split', silent = true })
-map('n', 'Q', '<Nop>')
 map('n', 'q:', '<Nop>')
 map('n', 'J', 'mjJ`j', { desc = 'Join lines without moving cursor' })
 
@@ -19,6 +18,17 @@ map('n', 'J', 'mjJ`j', { desc = 'Join lines without moving cursor' })
 -- `0` goes to the beginning of the text on first press and to the beginning
 -- of the line on second press. It alternates afterwards.
 map('n', '0', "virtcol('.') - 1 <= indent('.') && col('.') > 1 ? '0' : '_'", { expr = true, desc = 'Smart line start' })
+
+-- <C-l> moves between windows here, so <Esc> takes over its default job: clear search
+-- highlights and multicursors (Q places one, gQ brings them back).
+local multicursor = vim.api.nvim_create_namespace 'nvim.multicursor'
+map('n', '<Esc>', function()
+  vim.api.nvim_buf_clear_namespace(0, multicursor, 0, -1)
+  vim.cmd 'nohlsearch | diffupdate | redraw!'
+end, { desc = 'Clear search and multicursors' })
+
+-- Yank to the system clipboard. Neovim falls back to tmux or OSC 52 over SSH.
+map({ 'n', 'x' }, '<leader>y', '"+y', { desc = 'Yank to system clipboard' })
 
 map('n', '<leader>u', '<cmd>Undotree<cr>', { desc = 'Undo tree' })
 map('n', '<leader>fm', '<cmd>FzfLua marks<cr>', { desc = 'Marks' })
