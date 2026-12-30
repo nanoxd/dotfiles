@@ -27,13 +27,17 @@ esac
 @unittest.skipUnless(sys.platform == "darwin", "macOS only")
 class UpgradeTests(unittest.TestCase):
     def invoke(self, tools=None, formulae=(), casks=(), crates="", failure=False, aliases=None,
-               installed="", installed_casks="", report=False):
+               installed="", installed_casks="", report=False, providers=None):
         with tempfile.TemporaryDirectory() as scratch:
             home = Path(scratch).resolve()
             if aliases is not None:
                 mapping = home / "dev/bootstrap/provisioning/tools/homebrew.json"
                 mapping.parent.mkdir(parents=True)
                 mapping.write_text(json.dumps(aliases))
+            if providers:
+                directory = home / "dev/bootstrap/provisioning/tools"
+                directory.mkdir(parents=True, exist_ok=True)
+                (directory / "providers.json").write_text(json.dumps(providers))
             project = home / "project"
             project.mkdir()
             commands = ["brew", "mas", "rustup", "cargo-install-update", "cargo"]
@@ -101,6 +105,13 @@ class UpgradeTests(unittest.TestCase):
         self.assertIn("oven-sh/bun/bun, tuist", self.stdout)
         for name in ("git", "ampcode", "claude"):
             self.assertNotIn(name, self.stdout)
+
+    def test_renamed_cask_and_crate_from_bootstrap(self):
+        calls = self.invoke({"tool": [{"version": "1"}]}, casks=[{"name": "app"}, {"name": "other"}],
+                            crates="cli v1:\nother v2:", providers={"casks": {"tool": "org/tap/app"},
+                                                                  "crates": {"tool": "cli"}})
+        self.assertIn("brew upgrade --cask other", calls)
+        self.assertIn("cargo install-update other", calls)
 
     def test_native(self):
         self.assertEqual(self.invoke(), [

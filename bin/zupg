@@ -39,16 +39,23 @@ def output(*args):
     return subprocess.check_output(args, text=True)
 
 
-def upgrade_brew(tools, report_only):
+def providers():
+    root = Path(os.getenv("BOOTSTRAP_DIR") or Path.home() / "dev/bootstrap") / "provisioning/tools"
+    aliases = FORMULAE.copy()
+    if (root / "homebrew.json").is_file():
+        aliases.update(json.loads((root / "homebrew.json").read_text()))
+    mapping = root / "providers.json"
+    if mapping.is_file():
+        return aliases, json.loads(mapping.read_text())
+    return aliases, {"casks": {"arbitre": "arbitre", "tuist": "tuist"},
+                     "crates": {"github:leostera/cargo-gc": "cargo-gc"}}
+
+
+def upgrade_brew(tools, report_only, aliases, cask_map):
     if not report_only:
         run("brew", "update")
-    root = Path(os.getenv("BOOTSTRAP_DIR") or Path.home() / "dev/bootstrap")
-    mapping = root / "provisioning/tools/homebrew.json"
-    aliases = FORMULAE.copy()
-    if mapping.is_file():
-        aliases.update(json.loads(mapping.read_text()))
-    casks = tools & {"arbitre", "tuist"}
-    formulae = {aliases.get(tool, tool).split("/")[-1] for tool in tools - casks}
+    casks = {cask_map[t].split("/")[-1] for t in tools & cask_map.keys()}
+    formulae = {aliases.get(t, t).split("/")[-1] for t in tools - cask_map.keys()}
     overlaps = []
     for flag, managed in (("--formula", formulae), ("--cask", casks)):
         if managed:
@@ -76,10 +83,9 @@ def upgrade_brew(tools, report_only):
     run("brew", "cleanup", "--prune-prefix")
 
 
-def upgrade_crates(tools):
+def upgrade_crates(tools, crates):
     managed = {name.removeprefix("cargo:") for name in tools}
-    if "github:leostera/cargo-gc" in tools:
-        managed.add("cargo-gc")
+    managed.update(crates[t] for t in tools & crates.keys())
     if not managed:
         run("cargo", "install-update", "-a")
         return
@@ -111,8 +117,9 @@ def main():
         tools = {name for name, rows in selections.items()
                  if any(row["version"] != "system" and row.get("installed", True) for row in rows)}
 
+    aliases, mapping = providers()
     if shutil.which("brew"):
-        upgrade_brew(tools, report_only)
+        upgrade_brew(tools, report_only, aliases, mapping["casks"])
     if report_only:
         return
     if "mas" in tools:
@@ -123,7 +130,7 @@ def main():
         # Without a toolchain argument this also updates rustup itself.
         run("rustup", "update")
     if shutil.which("cargo-install-update"):
-        upgrade_crates(tools)
+        upgrade_crates(tools, mapping["crates"])
 
 
 if __name__ == "__main__":
