@@ -19,6 +19,7 @@ config/*
 !config/zed/
 
 # Runtime state inside tracked tools
+config/mise/conf.d/
 config/fish/.allow_missing_command
 config/fish/fish_variables
 config/fish/fisher
