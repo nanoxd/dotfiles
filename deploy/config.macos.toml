@@ -12,6 +12,6 @@
 "~/.pi/agent/extensions" = { source = "~/.dotfiles/pi/agent/extensions", mode = "symlink-each", manifest = "git" }
 "~/.pi/agent/settings.json" = { source = "~/.dotfiles/pi/agent/settings.json", mode = "copy", create_if_missing = true }
 "~/.config/bd/config.yaml" = { source = "~/.dotfiles/config/bd/config.yaml", mode = "symlink" }
-"~/.config/switchblade/glass.tsv" = { source = "~/.dotfiles/config/switchblade/glass.tsv", mode = "copy", create_if_missing = true }
-"~/.config/switchblade/overrides.tsv" = { source = "~/.dotfiles/config/switchblade/overrides.tsv", mode = "copy", create_if_missing = true }
-"~/.config/switchblade/widgets.tsv" = { source = "~/.dotfiles/config/switchblade/widgets.tsv", mode = "copy", create_if_missing = true }
+"~/.config/switchblade/glass.tsv" = { source = "~/.dotfiles/config/switchblade/glass.tsv", mode = "symlink" }
+"~/.config/switchblade/overrides.tsv" = { source = "~/.dotfiles/config/switchblade/overrides.tsv", mode = "symlink" }
+"~/.config/switchblade/widgets.tsv" = { source = "~/.dotfiles/config/switchblade/widgets.tsv", mode = "symlink" }
