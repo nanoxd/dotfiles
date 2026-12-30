@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Update macOS tools from the user's global configuration."""
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -12,14 +13,20 @@ import sys
 
 # Compatibility with machines that do not have a current bootstrap checkout.
 FORMULAE = {
+    "amp": "ampcode/tap/ampcode",
     "aqua:neovim/neovim": "neovim",
+    "cargo:cargo-outdated": "cargo-outdated",
+    "cargo:cargo-update": "cargo-update",
     "delta": "git-delta",
-    "task": "go-task",
-    "tree-sitter": "tree-sitter-cli",
-    "pi": "pi-coding-agent",
-    "github:pemistahl/grex": "grex",
     "github:hatoo/oha": "oha",
-    "github:nanoxd/skl": "skl",
+    "github:leostera/cargo-gc": "leostera/cargo-gc/cargo-gc",
+    "github:nanoxd/skl": "nanoxd/skl/skl",
+    "github:pemistahl/grex": "grex",
+    "npm:@playwright/cli": "playwright-cli",
+    "pi": "pi-coding-agent",
+    "pipx:httpie": "httpie",
+    "task": "go-task",
+    "tree-sitter": "tree-sitter-cli"
 }
 
 
@@ -32,17 +39,32 @@ def output(*args):
     return subprocess.check_output(args, text=True)
 
 
-def upgrade_brew(tools):
-    run("brew", "update")
+def upgrade_brew(tools, report_only):
+    if not report_only:
+        run("brew", "update")
+    root = Path(os.getenv("BOOTSTRAP_DIR") or Path.home() / "dev/bootstrap")
+    mapping = root / "provisioning/tools/homebrew.json"
+    aliases = FORMULAE.copy()
+    if mapping.is_file():
+        aliases.update(json.loads(mapping.read_text()))
+    casks = tools & {"arbitre", "tuist"}
+    formulae = {aliases.get(tool, tool).split("/")[-1] for tool in tools - casks}
+    overlaps = []
+    for flag, managed in (("--formula", formulae), ("--cask", casks)):
+        if managed:
+            installed = output("brew", "list", flag, "--full-name").splitlines()
+            overlaps.extend(name for name in installed if name.split("/")[-1] in managed)
+    if overlaps:
+        print("Also installed by Homebrew (review dependencies before removing):",
+              ", ".join(sorted(overlaps)), flush=True)
+    elif report_only:
+        print("No Homebrew overlaps found.")
+    if report_only:
+        return
     if not tools:
         run("brew", "upgrade")
     else:
         outdated = json.loads(output("brew", "outdated", "--json=v2"))
-        root = Path(os.getenv("BOOTSTRAP_DIR") or Path.home() / "dev/bootstrap")
-        mapping = root / "provisioning/tools/homebrew.json"
-        aliases = json.loads(mapping.read_text()) if mapping.is_file() else FORMULAE
-        formulae = {aliases.get(tool, tool).split("/")[-1] for tool in tools}
-        casks = tools & {"arbitre", "tuist"}
         for key, flag, skip in (("formulae", "--formula", formulae), ("casks", "--cask", casks)):
             names = [item["name"] for item in outdated[key]
                      if not item.get("pinned") and item["name"].split("/")[-1] not in skip]
@@ -56,6 +78,8 @@ def upgrade_brew(tools):
 
 def upgrade_crates(tools):
     managed = {name.removeprefix("cargo:") for name in tools}
+    if "github:leostera/cargo-gc" in tools:
+        managed.add("cargo-gc")
     if not managed:
         run("cargo", "install-update", "-a")
         return
@@ -71,18 +95,26 @@ def upgrade_crates(tools):
 def main():
     if sys.platform != "darwin":
         sys.exit("You must use this on macOS")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report", action="store_true", help="Only list mise/Homebrew overlaps")
+    report_only = parser.parse_args().report
     os.chdir(Path.home())
     tools = set()
     if shutil.which("mise"):
-        run("mise", "upgrade", "--global")
+        if report_only:
+            os.environ.update(MISE_OFFLINE="1", MISE_INSTALL_MISSING_TOOLS="0", HOMEBREW_NO_AUTO_UPDATE="1")
+        else:
+            run("mise", "upgrade", "--global")
         selections = json.loads(output("mise", "ls", "--global", "--json"))
         if not isinstance(selections, dict):
             sys.exit("Unexpected mise inventory. Stopping before native upgrades.")
         tools = {name for name, rows in selections.items()
-                 if any(row["version"] != "system" for row in rows)}
+                 if any(row["version"] != "system" and row.get("installed", True) for row in rows)}
 
     if shutil.which("brew"):
-        upgrade_brew(tools)
+        upgrade_brew(tools, report_only)
+    if report_only:
+        return
     if "mas" in tools:
         run("mise", "exec", "--", "mas", "upgrade")
     elif shutil.which("mas"):

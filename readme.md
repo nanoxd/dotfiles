@@ -30,6 +30,10 @@ still handles its other formulae and casks, including dependencies needed
 by those packages. With no global mise tools, it uses the normal native
 upgrades. It also updates App Store apps and Rust when available.
 
+Run `zupg --report` to see installed Homebrew overlaps without updating
+anything. Regular upgrades print the same inventory. Keep copies needed
+by services or native dependencies. Neither mode uninstalls packages.
+
 Run `/usr/bin/python3 -B tests/test_zupg.py` on macOS to check the upgrade
 commands with temporary homes and fake package managers.
 

@@ -15,6 +15,8 @@ cmd="${0##*/} $*"
 echo "$cmd" >> calls
 case "$cmd" in
   "mise ls --global --json") echo "$TOOLS" ;;
+  "brew list --formula --full-name") echo "$INSTALLED" ;;
+  "brew list --cask --full-name") echo "$CASKS" ;;
   "brew outdated --json=v2") echo "$OUTDATED" ;;
   "brew upgrade --"*) [ "$HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK" = 1 ] || exit 91 ;;
   "cargo install --list") echo "$CRATES" ;;
@@ -24,7 +26,8 @@ esac
 
 @unittest.skipUnless(sys.platform == "darwin", "macOS only")
 class UpgradeTests(unittest.TestCase):
-    def invoke(self, tools=None, formulae=(), casks=(), crates="", failure=False, aliases=None):
+    def invoke(self, tools=None, formulae=(), casks=(), crates="", failure=False, aliases=None,
+               installed="", installed_casks="", report=False):
         with tempfile.TemporaryDirectory() as scratch:
             home = Path(scratch).resolve()
             if aliases is not None:
@@ -41,10 +44,11 @@ class UpgradeTests(unittest.TestCase):
                 stub.write_text(STUB)
                 stub.chmod(0o755)
             env = dict(HOME=str(home), PATH=str(home), CRATES=crates,
-                       TOOLS=json.dumps(tools), OUTDATED=json.dumps(dict(
+                       INSTALLED=installed, CASKS=installed_casks, TOOLS=json.dumps(tools), OUTDATED=json.dumps(dict(
                            formulae=formulae, casks=casks)))
-            result = subprocess.run([ZUPG], env=env, cwd=project, capture_output=True)
+            result = subprocess.run([ZUPG, "--report"] if report else [ZUPG], env=env, cwd=project, capture_output=True)
             self.assertEqual(result.returncode != 0, failure, result.stderr)
+            self.stdout = result.stdout.decode()
             return (home / "calls").read_text().splitlines()
 
     def test_mixed_ownership(self):
@@ -61,7 +65,8 @@ class UpgradeTests(unittest.TestCase):
             "proximity-sort v1.0.0:\n    proximity-sort\nother v2.1.0:\n    other\nlocal v1.0.0 (/src):")
         self.assertEqual(calls, [
             "mise upgrade --global", "mise ls --global --json",
-            "brew update", "brew outdated --json=v2", "brew upgrade --formula fzf git",
+            "brew update", "brew list --formula --full-name", "brew list --cask --full-name",
+            "brew outdated --json=v2", "brew upgrade --formula fzf git",
             "brew upgrade --cask ghostty", "brew cleanup --prune-prefix",
             "mise exec -- mas upgrade", "rustup update", "cargo install --list",
             "cargo install-update other"])
@@ -76,6 +81,26 @@ class UpgradeTests(unittest.TestCase):
                             [{"name": "org/tap/client"}, {"name": "git"}],
                             aliases={"github:example/tool": "org/tap/client"})
         self.assertIn("brew upgrade --formula git", calls)
+
+    def test_older_checkout_still_skips_migrated_tools(self):
+        tools = {name: [{"version": "1"}] for name in (
+            "amp", "github:leostera/cargo-gc", "cargo:cargo-update", "cargo:cargo-outdated", "bun")}
+        names = ["ampcode/tap/ampcode", "cargo-gc", "cargo-update", "cargo-outdated", "bun", "git"]
+        calls = self.invoke(tools, [{"name": name} for name in names], aliases={"delta": "git-delta"},
+                            installed="ampcode/tap/ampcode", crates="cargo-gc v0.2:\nother v1:")
+        self.assertIn("brew upgrade --formula git", calls)
+        self.assertIn("cargo install-update other", calls)
+        self.assertIn("ampcode/tap/ampcode", self.stdout)
+
+    def test_report_includes_current_packages_without_upgrades(self):
+        calls = self.invoke({"bun": [{"version": "1"}], "tuist": [{"version": "4"}],
+                             "git": [{"version": "system"}], "amp": [{"version": "2", "installed": False}]},
+                            installed="oven-sh/bun/bun\ngit\nampcode", installed_casks="tuist\nclaude", report=True)
+        self.assertEqual(calls, ["mise ls --global --json", "brew list --formula --full-name",
+                                 "brew list --cask --full-name"])
+        self.assertIn("oven-sh/bun/bun, tuist", self.stdout)
+        for name in ("git", "ampcode", "claude"):
+            self.assertNotIn(name, self.stdout)
 
     def test_native(self):
         self.assertEqual(self.invoke(), [
