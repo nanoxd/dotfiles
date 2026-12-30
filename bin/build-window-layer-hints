@@ -1,0 +1,11 @@
+#!/bin/sh
+# Build the Karabiner window layer's cheat-sheet overlay into ~/.local/bin.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd -P)
+out="$HOME/.local/bin/window-layer-hints"
+mkdir -p "$HOME/.local/bin"
+# Compile beside the target, then swap, so a failed build keeps the working copy.
+trap 'rm -f "$out.new"' EXIT
+swiftc -O -o "$out.new" "$root/config/karabiner/window-layer/hints.swift"
+mv -f "$out.new" "$out"
+echo "Installed $out"

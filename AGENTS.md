@@ -30,6 +30,10 @@ Never commit secrets such as `config/gh/hosts.yml` or `aws/credentials`.
 - `hammerspoon/` – window management and Hyper-key app launching.
 - `config/karabiner/karabiner.json` – Caps Lock to Hyper/Escape and key
   layers. Edited directly (no Goku).
+  Hyper+Z opens the window layer, which moves windows with `switchblade ctl run`.
+  Its overlay is `window-layer/hints.swift`, which runs only while the layer is open.
+  Run `bin/build-window-layer-hints` after changing it and on each new Mac, and keep its
+  key list in step with the Karabiner rule.
 - `config/skl/` – agent skills manifest. Edit `skills.toml`, run
   `make -C ~/dev/bootstrap skills SKL_SYNC_FLAGS=` on the machine updating pins,
   review the diff and commit both it and `skills.lock`. Use `skl lock check` to
