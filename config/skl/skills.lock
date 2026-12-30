@@ -131,11 +131,6 @@ source = "mattpocock/skills"
 commit = "49dd158d1076134a641b33efb035946536778336"
 subdir = "skills/engineering/grill-with-docs"
 
-[skills.hinge]
-source = "artemnovichkov/hinge"
-commit = "7acb090dd7d28fb0aea8e1907211ceff15aa450e"
-subdir = "skills/hinge"
-
 [skills.i-have-adhd]
 source = "ayghri/i-have-adhd"
 commit = "1ecea1993b7fce257ffbd686c070948b5e07eda6"

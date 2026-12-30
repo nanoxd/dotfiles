@@ -54,7 +54,6 @@ skills = "*"
 [skills]
 find-skills = "vercel-labs/skills"
 frontend-design = "anthropics/skills"
-hinge = "artemnovichkov/hinge"
 i-have-adhd = "ayghri/i-have-adhd"
 semantic-review = "mikker/semantic-review"
 sosumi = "nshipster/sosumi.ai"
