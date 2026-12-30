@@ -8,6 +8,767 @@
         "basic.to_if_held_down_threshold_milliseconds" : 500
       },
       "rules" : [ {
+        "description" : "Window Layer: Hyper+Z, then a key (Switchblade)",
+        "manipulators" : [ {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "z",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\""
+          } ]
+        }, {
+          "type" : "basic",
+          "from" : {
+            "key_code" : "z",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 1
+            }
+          }, {
+            "shell_command" : "\"$HOME/.local/bin/window-layer-hints\""
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "h"
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_left_half"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "h",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_left_half"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "l"
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_right_half"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "l",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_right_half"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "k"
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_top_half"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "k",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_top_half"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "j"
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_bottom_half"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "j",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_bottom_half"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "i"
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_top_left_quarter"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "i",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_top_left_quarter"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "o"
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_top_right_quarter"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "o",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_top_right_quarter"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "comma"
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_bottom_left_quarter"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "comma",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_bottom_left_quarter"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "period"
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_bottom_right_quarter"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "period",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_bottom_right_quarter"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "return_or_enter"
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_maximize"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "return_or_enter",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_maximize"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "spacebar"
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_center_half"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "spacebar",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_center_half"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "n"
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_next_display"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "n",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_next_display"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "u"
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_restore"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "u",
+            "modifiers" : {
+              "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_restore"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "h",
+            "modifiers" : {
+              "mandatory" : [ "shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_first_third"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "l",
+            "modifiers" : {
+              "mandatory" : [ "shift" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_last_third"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "h",
+            "modifiers" : {
+              "mandatory" : [ "option" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_first_two_thirds"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "l",
+            "modifiers" : {
+              "mandatory" : [ "option" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_last_two_thirds"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "h",
+            "modifiers" : {
+              "mandatory" : [ "command" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_first_three_fourths"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "l",
+            "modifiers" : {
+              "mandatory" : [ "command" ]
+            }
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\"; /Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_last_three_fourths"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "left_arrow"
+          },
+          "to" : [ {
+            "shell_command" : "/Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_move_left"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "right_arrow"
+          },
+          "to" : [ {
+            "shell_command" : "/Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_move_right"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "up_arrow"
+          },
+          "to" : [ {
+            "shell_command" : "/Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_move_up"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "down_arrow"
+          },
+          "to" : [ {
+            "shell_command" : "/Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_move_down"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "up_arrow",
+            "modifiers" : {
+              "mandatory" : [ "shift" ]
+            }
+          },
+          "to" : [ {
+            "shell_command" : "/Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_make_larger"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "down_arrow",
+            "modifiers" : {
+              "mandatory" : [ "shift" ]
+            }
+          },
+          "to" : [ {
+            "shell_command" : "/Applications/Switchblade.app/Contents/MacOS/switchblade ctl run cmd:window_make_smaller"
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "escape"
+          },
+          "to" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\""
+          } ]
+        }, {
+          "type" : "basic",
+          "conditions" : [ {
+            "type" : "variable_if",
+            "name" : "window_layer",
+            "value" : 1
+          } ],
+          "from" : {
+            "key_code" : "caps_lock",
+            "modifiers" : {
+              "optional" : [ "any" ]
+            }
+          },
+          "to" : [ {
+            "key_code" : "left_shift",
+            "modifiers" : [ "left_command", "left_control", "left_option" ]
+          } ],
+          "to_if_alone" : [ {
+            "set_variable" : {
+              "name" : "window_layer",
+              "value" : 0
+            }
+          }, {
+            "shell_command" : "/usr/bin/touch \"$HOME/.cache/window-layer-closed\""
+          } ]
+        } ]
+      }, {
         "description" : "Change caps_lock key to Hyper or Esc",
         "manipulators" : [ {
           "to_if_alone" : [ {
