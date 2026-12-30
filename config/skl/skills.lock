@@ -26,8 +26,8 @@ command = ["xcrun", "agent", "skills", "export", "{output}"]
 version_command = ["xcrun", "xcodebuild", "-version"]
 timeout = 30
 version = """
-Xcode 27.2
-Build version 27B52"""
+Xcode 27.3
+Build version 27C47"""
 
 [sources.xcode.members]
 adopt-c-bounds-safety = "adopt-c-bounds-safety"
@@ -37,23 +37,31 @@ app-resizability = "app-resizability"
 audit-xcode-security-settings = "audit-xcode-security-settings"
 building-document-based-swiftui-applications = "building-document-based-swiftui-applications"
 device-interaction = "device-interaction"
+foundation-models-specialist = "foundation-models-specialist"
+macos-touch-gestures = "macos-touch-gestures"
 modernize-tests = "modernize-tests"
+siri-app-integration = "siri-app-integration"
+siri-evaluations = "siri-evaluations"
 swiftui-specialist = "swiftui-specialist"
 swiftui-whats-new-27 = "swiftui-whats-new-27"
 xctrace = "xctrace"
 
 [sources.xcode.snapshots]
-adopt-c-bounds-safety = "13a4652fb74a004dab2203c598612a31e8a1c4277992669acf298690e6c441e9"
-app-intents-specialist = "58ac7617114bb700219c9cb16a5e1b334e71d8e353691bc7a98d37a6150c9a01"
-app-intents-whats-new-27 = "1c3d73dbb0c4ea0266413c34ccefe2c50e5307220ab297bfacba7a32df301385"
-app-resizability = "c9d8363d105a2dce02ace6ba0c97076d9475f9c61f76ab2842bea122552ef137"
-audit-xcode-security-settings = "31a2f29f9fc2959ded65ea47ce23fb2c7f6ac933a3151cf81dd625c92a9c78a2"
-building-document-based-swiftui-applications = "8532083ea91314abc3f06b8edbf18a6a0d59328046702fc1cba28c784e55e94a"
-device-interaction = "9923206d88866e2398161842532200a7ae0f1fb915605539092536f13b6bf562"
-modernize-tests = "52ccc89d6a5cb220dcab6ade045ef7ba97751a60053d5d7fc624cd701a267eca"
-swiftui-specialist = "8b3075794673ccf3a3dbef46e4e61d0c862ff6e63d74b0bbb5581bc408c0b224"
-swiftui-whats-new-27 = "7d1e2536c6f85a21dce48a5db4b069236f6755d9070b047bf082758b13b2c2dc"
-xctrace = "153d7515581f2254179e91ee552141c74e4871255935bbafa9ce1964195c87cb"
+adopt-c-bounds-safety = "08793dc75aad20c609c37535460133847bc3ccb1c59af2497b68308e127c3820"
+app-intents-specialist = "d1a04f8145175f4ea241e8784890a62bd6e22c6fbffc60df452afc8a30fdb731"
+app-intents-whats-new-27 = "3c88a89b9a654c42a72c428a12bfa1d10a60a492b50aca4a51902832bc791ea0"
+app-resizability = "6b44dcdc3c0719f3298fde5d545e4eaf67825113a315d4fa43138ce952459110"
+audit-xcode-security-settings = "58739cc267cef06904fa2b460c6794be51b248381311a25616bda0a508c3baa5"
+building-document-based-swiftui-applications = "a058a1e3f0328a5e379a5cf86241ef066de0413aa6313a3c8eaaa82f45d95532"
+device-interaction = "d98e400c9a0a0de71fc454f3546ea51448acf06d9f93eb3eade4a7b6fd9b70be"
+foundation-models-specialist = "cf4a1ef1716f93d042c0668abfe56f3e7e6f93e1d4f7b0e9a025ab15d03a52ad"
+macos-touch-gestures = "d036418d0b3a5dcd202e1509149f18fc896efe6d008b10373222c39ed966d25c"
+modernize-tests = "e42803f87428c7906efaa39aacce3bc627c382bb9ddc9cb1a68745ac84822741"
+siri-app-integration = "fdf4b955010a1a211b9b57434a7c19a0738741ce688bc05165ace66b77470c1f"
+siri-evaluations = "a2cfd0ba9b6e94527b8ecbb579081c35fbb052ae953b602e6f6f419ddc976598"
+swiftui-specialist = "c1e6582cbe4dbbca1e6a8ccfd48e60eeb180d621b76f227b4a6de515c4ec02d4"
+swiftui-whats-new-27 = "6d37f40f4229de9cf3e0059be18c46cdc434f2eabbfa8d30bde104b8c7816487"
+xctrace = "ba097dd055902f1af3f699e37adbea3b5fcdc90863003d597acaca9a0e51c586"
 
 [sources.xcode-build]
 source = "avdlee/xcode-build-optimization-agent-skill"
