@@ -35,6 +35,9 @@ Never commit secrets such as `config/gh/hosts.yml` or `aws/credentials`.
   review the diff and commit both it and `skills.lock`. Use `skl lock check` to
   validate pins offline.
 - `config/mise/` – tool versions (Node).
+- `config/switchblade/` – Switchblade launcher settings, deployed as copies. The app
+  stores clipboard, snippets and history in the same folder, so `.gitignore`
+  allows files by name. Never link the whole directory.
 - `pi/agent/` – Pi agent settings and extensions.
 - Smaller configs: `bat`, `bd`, `gh`, `herdr`, `starship.toml`, `stylua`, `zed`,
   plus `gitconfig`, `gitignore` (global), `gitattributes`, and `lldbinit`.
