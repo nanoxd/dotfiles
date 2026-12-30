@@ -7,9 +7,9 @@ ET	medium-dark
 M	3
 MB	1
 F	0
-GM	1
 W	1
 FB	cmd:search_files
 FB	cmd:dictionary
+FB	ql:k
 FB	ql:gh
 FB	cmd:chat

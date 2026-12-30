@@ -1,0 +1,4 @@
+# Switchblade quicklinks: keyword<TAB>name<TAB>url<TAB>optional SF Symbol<TAB>optional app, one per line.
+# {query} in a URL takes what you type after the keyword; a line "-keyword" removes a built-in.
+# The app (e.g. Safari, Firefox, Arc) opens the link instead of the default browser.
+k	Kagi	https://kagi.com/search?q={query}	magnifyingglass

@@ -51,6 +51,7 @@ config/zed/conversations
 config/switchblade/**
 !config/switchblade/glass.tsv
 !config/switchblade/overrides.tsv
+!config/switchblade/quicklinks.tsv
 !config/switchblade/widgets.tsv
 !config/switchblade/extensions/
 !config/switchblade/extensions/kagi/
