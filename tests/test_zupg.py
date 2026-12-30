@@ -86,6 +86,14 @@ class UpgradeTests(unittest.TestCase):
                             aliases={"github:example/tool": "org/tap/client"})
         self.assertIn("brew upgrade --formula git", calls)
 
+    def test_consolidated_provider_alias_takes_precedence(self):
+        calls = self.invoke({"github:example/tool": [{"version": "2"}]},
+                            [{"name": "org/tap/client"}, {"name": "git"}],
+                            aliases={"github:example/tool": "old"},
+                            providers={"formulae": {"github:example/tool": "org/tap/client"},
+                                       "casks": {}, "crates": {}})
+        self.assertIn("brew upgrade --formula git", calls)
+
     def test_older_checkout_still_skips_migrated_tools(self):
         tools = {name: [{"version": "1"}] for name in (
             "amp", "github:leostera/cargo-gc", "cargo:cargo-update", "cargo:cargo-outdated", "bun")}

@@ -46,7 +46,9 @@ def providers():
         aliases.update(json.loads((root / "homebrew.json").read_text()))
     mapping = root / "providers.json"
     if mapping.is_file():
-        return aliases, json.loads(mapping.read_text())
+        data = json.loads(mapping.read_text())
+        aliases.update(data.get("formulae", {}))
+        return aliases, data
     return aliases, {"casks": {"arbitre": "arbitre", "tuist": "tuist"},
                      "crates": {"github:leostera/cargo-gc": "cargo-gc"}}
 
