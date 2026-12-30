@@ -14,6 +14,14 @@ if command -q mise
         end
         fish_add_path --path --move "$mise_data/shims"
     end
+    # Keep Fleet's fixed ~/.local/bin/python3 available by absolute path.
+    set -l python_bin "$HOME/.local/share/bootstrap/mise-python/bin"
+    if test -x "$python_bin/python3"
+        fish_add_path --path --move "$python_bin"
+        if set -q VIRTUAL_ENV; and test -n "$VIRTUAL_ENV"; and contains -- "$VIRTUAL_ENV/bin" $PATH
+            fish_add_path --path --move "$VIRTUAL_ENV/bin"
+        end
+    end
 else
     _warn_no_command mise
 end
