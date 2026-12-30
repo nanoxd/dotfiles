@@ -1,0 +1,5 @@
+#compdef fj
+local script
+script=$(cd "$HOME" && "$HOME/.local/bin/fj" completion zsh) || return 1
+eval "$script" || return 1
+_fj "$@"

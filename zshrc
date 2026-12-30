@@ -39,6 +39,7 @@ unset dotfiles_tool_bin dotfiles_go_root
 
 (( $+commands[mise] )) && eval "$(mise activate zsh)"
 
+[[ -x "$HOME/.local/bin/fj" ]] && fpath=("$ZSH/completions" $fpath)
 [[ -r "$ZSH/plugins.zsh" ]] && source "$ZSH/plugins.zsh"
 for file in "$ZSH"/plugins/*(N); do
     [[ -f "$file" && -r "$file" ]] && source "$file"
