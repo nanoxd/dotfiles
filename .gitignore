@@ -1,6 +1,7 @@
 # Allowlist config sources. Mixed directories may contain local state.
 config/*
 !config/bat/
+!config/yt-dlp/
 !config/bd/
 !config/fish/
 !config/gh/

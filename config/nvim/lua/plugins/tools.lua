@@ -17,7 +17,6 @@ return {
         'stylua',
         -- Language servers, enabled in lsp/lspconfig.lua
         'css-lsp',
-        'deno',
         'emmylua_ls',
         'eslint-lsp',
         'html-lsp',

@@ -24,11 +24,10 @@ export FZF_DEFAULT_COMMAND='rg --files'
 
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
 
-export DENO_INSTALL="${DENO_INSTALL:-$HOME/.deno}"
 export BUN_INSTALL="${BUN_INSTALL:-$HOME/.bun}"
 export GOPATH="${GOPATH:-$HOME/go}"
 
-for dotfiles_tool_bin in "${CARGO_HOME:-$HOME/.cargo}/bin" "$BUN_INSTALL/bin" "$DENO_INSTALL/bin"; do
+for dotfiles_tool_bin in "${CARGO_HOME:-$HOME/.cargo}/bin" "$BUN_INSTALL/bin"; do
     [[ -d "$dotfiles_tool_bin" ]] && path+=("$dotfiles_tool_bin")
 done
 for dotfiles_go_root in "${(@s/:/)GOPATH}"; do

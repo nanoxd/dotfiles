@@ -3,4 +3,5 @@
 "~/.gitignore" = { source = "~/.dotfiles/gitignore", mode = "symlink" }
 "~/.config/stylua.toml" = { source = "~/.dotfiles/config/stylua.toml", mode = "symlink" }
 "~/.config/bat/config" = { source = "~/.dotfiles/config/bat/config", mode = "symlink" }
+"~/.config/yt-dlp/config" = { source = "~/.dotfiles/config/yt-dlp/config", mode = "copy", create_if_missing = true }
 "~/.config/gh/config.yml" = { source = "~/.dotfiles/config/gh/config.yml", mode = "copy", create_if_missing = true }

@@ -31,8 +31,6 @@ return {
       return tsc_bins[root]
     end
 
-    -- Use one root decision so Deno and TypeScript never claim the same file.
-    -- Lockfiles distinguish nested Node packages from a surrounding Deno project.
     local function javascript_root(bufnr)
       local node_root = vim.fs.root(bufnr, {
         'package-lock.json',
@@ -41,13 +39,11 @@ return {
         'bun.lockb',
         'bun.lock',
       })
-      local deno_root = vim.fs.root(bufnr, { 'deno.json', 'deno.jsonc', 'deno.lock' })
-      if deno_root and (not node_root or #deno_root >= #node_root) then return 'denols', deno_root end
       local root = node_root or vim.fs.root(bufnr, { '.git' }) or vim.fn.getcwd()
       return tsc_bin(root) and 'tsc' or 'ts_ls', root
     end
 
-    for _, server in ipairs { 'denols', 'tsc', 'ts_ls' } do
+    for _, server in ipairs { 'tsc', 'ts_ls' } do
       vim.lsp.config(server, {
         root_dir = function(bufnr, on_dir)
           local owner, root = javascript_root(bufnr)
@@ -82,7 +78,6 @@ return {
     local servers = {
       blood = 'blood',
       cssls = 'vscode-css-language-server',
-      denols = 'deno',
       emmylua_ls = 'emmylua_ls',
       eslint = 'vscode-eslint-language-server',
       html = 'vscode-html-language-server',
