@@ -1,3 +1,4 @@
 [tools]
 bun = "latest"
 node = "latest"
+tuist = "4.212.0"
