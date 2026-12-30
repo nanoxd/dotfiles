@@ -15,3 +15,4 @@
 "~/.config/switchblade/glass.tsv" = { source = "~/.dotfiles/config/switchblade/glass.tsv", mode = "symlink" }
 "~/.config/switchblade/overrides.tsv" = { source = "~/.dotfiles/config/switchblade/overrides.tsv", mode = "symlink" }
 "~/.config/switchblade/widgets.tsv" = { source = "~/.dotfiles/config/switchblade/widgets.tsv", mode = "symlink" }
+"~/.config/switchblade/extensions/kagi" = { source = "~/.dotfiles/config/switchblade/extensions/kagi", mode = "symlink" }

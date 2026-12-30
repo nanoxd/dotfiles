@@ -1,0 +1,12 @@
+schema = 1
+slug = "kagi"
+title = "Kagi"
+icon = "magnifyingglass"
+tint = "accent"
+
+[[commands]]
+name = "search"
+title = "Search Kagi"
+icon = "magnifyingglass"
+url = "https://kagi.com/search?q={arg}"
+arg = "Search query"

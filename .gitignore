@@ -52,6 +52,9 @@ config/switchblade/*
 !config/switchblade/glass.tsv
 !config/switchblade/overrides.tsv
 !config/switchblade/widgets.tsv
+!config/switchblade/extensions/
+!config/switchblade/extensions/kagi/
+!config/switchblade/extensions/kagi/switchblade.toml
 
 zsh/plugins.lock
 zsh/repositories
