@@ -1,12 +1,31 @@
 schema = 1
 slug = "kagi"
 title = "Kagi"
+subtitle = "Search the web with Kagi"
 icon = "magnifyingglass"
 tint = "accent"
 
 [[commands]]
 name = "search"
 title = "Search Kagi"
+subtitle = "Search the web with Kagi"
 icon = "magnifyingglass"
+keywords = ["web", "search", "google", "internet"]
 url = "https://kagi.com/search?q={arg}"
 arg = "Search query"
+
+[[commands]]
+name = "search-selection"
+title = "Search Kagi for Selection"
+subtitle = "Open the selected text in Kagi Search"
+icon = "doc.text.magnifyingglass"
+keywords = ["kagi", "selection", "web"]
+url = "https://kagi.com/search?q={selection}"
+
+[[commands]]
+name = "search-clipboard"
+title = "Search Kagi for Clipboard"
+subtitle = "Open the clipboard text in Kagi Search"
+icon = "doc.on.clipboard"
+keywords = ["kagi", "clipboard", "web"]
+url = "https://kagi.com/search?q={clipboard}"
