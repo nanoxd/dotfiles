@@ -1,9 +1,9 @@
 SWITCHBLADE_WIDGETS_V1
 PRICE	AAPL
 SLOT	schedule	1
-SLOT	weather	0
+SLOT	weather	1
 SLOT	clipboard	1
-SLOT	opencode	0
+SLOT	opencode	1
 SLOT	timer	1
 SLOT	now_playing	1
 SLOT	price	0

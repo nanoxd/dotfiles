@@ -1,4 +1,6 @@
 # switchblade-overrides v2
+X	app:/Applications/1Password for Safari.app
+X	app:/System/Applications/Utilities/Audio MIDI Setup.app
 H	app:/Applications/Ardia.app	15	11	✦⇧B
 H	app:/Applications/Fork.app	15	3	✦⇧F
 K	opt+space
@@ -16,3 +18,4 @@ FB	cmd:search_files
 FB	cmd:dictionary
 FB	ql:g
 FB	ql:gh
+FB	cmd:chat
