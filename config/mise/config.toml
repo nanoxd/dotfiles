@@ -1,4 +1,4 @@
 [tools]
-bun = "latest"
-node = "latest"
+bun = "1.5.0"
+node = "26.15.1"
 tuist = "4.212.0"
