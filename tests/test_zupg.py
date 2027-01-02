@@ -68,7 +68,7 @@ class UpgradeTests(unittest.TestCase):
             {"name": "arbitre"}, {"name": "tuist"}, {"name": "ghostty"}, {"name": "zed", "pinned": True}],
             "proximity-sort v1.0.0:\n    proximity-sort\nother v2.1.0:\n    other\nlocal v1.0.0 (/src):")
         self.assertEqual(calls, [
-            "mise upgrade --global", "mise ls --global --json",
+            "mise ls --global --json", "mise upgrade --global", "mise ls --global --json",
             "brew update", "brew list --formula --full-name", "brew list --cask --full-name",
             "brew outdated --json=v2", "brew upgrade --formula fzf git",
             "brew upgrade --cask ghostty", "brew cleanup --prune-prefix",
@@ -126,9 +126,22 @@ class UpgradeTests(unittest.TestCase):
             "brew update", "brew upgrade", "brew cleanup --prune-prefix",
             "mas upgrade", "rustup update", "cargo install-update -a"])
 
+    def test_only_excludes_installed_bootstrap_downloads_and_amp_pins(self):
+        pin = dict(version="1.2.3", requested_version="1.2.3", installed=True,
+                   source={"path": "/conf.d/bootstrap-ack.toml"})
+        calls = self.invoke({
+            "http:ack": [pin],
+            "amp": [dict(pin, source={"path": "/conf.d/bootstrap-amp.toml"})],
+            "http:custom": [dict(pin, source={"path": "/config.toml"})],
+            "http:missing": [dict(pin, installed=False)],
+            "http:rolling": [dict(pin, requested_version="latest")],
+            "node": [pin],
+        })
+        self.assertEqual(calls[1], "mise upgrade --global --exclude amp --exclude http:ack")
+
     def test_invalid_inventory_stops_before_brew(self):
         self.assertEqual(self.invoke("bad", failure=True),
-                         ["mise upgrade --global", "mise ls --global --json"])
+                         ["mise ls --global --json"])
 
 
 if __name__ == "__main__":

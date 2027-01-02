@@ -100,6 +100,28 @@ def upgrade_crates(tools, crates):
         run("cargo", "install-update", *remaining)
 
 
+def inventory():
+    selections = json.loads(output("mise", "ls", "--global", "--json"))
+    if not isinstance(selections, dict):
+        sys.exit("Unexpected mise inventory. Stopping before native upgrades.")
+    return selections
+
+
+def upgrade_args(selections):
+    # Bootstrap updates checksum-locked downloads and Amp's prerelease build.
+    args = ["mise", "upgrade", "--global"]
+    for name, rows in sorted(selections.items()):
+        if name != "amp" and not name.startswith("http:"):
+            continue
+        if rows and all(
+            row.get("installed") and row.get("requested_version") == row["version"]
+            and Path(row.get("source", {}).get("path", "")).name.startswith("bootstrap-")
+            for row in rows
+        ):
+            args.extend(["--exclude", name])
+    return args
+
+
 def main():
     if sys.platform != "darwin":
         sys.exit("You must use this on macOS")
@@ -111,11 +133,10 @@ def main():
     if shutil.which("mise"):
         if report_only:
             os.environ.update(MISE_OFFLINE="1", MISE_INSTALL_MISSING_TOOLS="0", HOMEBREW_NO_AUTO_UPDATE="1")
-        else:
-            run("mise", "upgrade", "--global")
-        selections = json.loads(output("mise", "ls", "--global", "--json"))
-        if not isinstance(selections, dict):
-            sys.exit("Unexpected mise inventory. Stopping before native upgrades.")
+        selections = inventory()
+        if not report_only:
+            run(*upgrade_args(selections))
+            selections = inventory()
         tools = {name for name, rows in selections.items()
                  if any(row["version"] != "system" and row.get("installed", True) for row in rows)}
 
