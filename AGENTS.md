@@ -39,11 +39,16 @@ Never commit secrets such as `config/gh/hosts.yml` or `aws/credentials`.
   review the diff and commit both it and `skills.lock`. Use `skl lock check` to
   validate pins offline.
 - `config/mise/` – tool versions (Node).
-- `config/switchblade/` – Switchblade launcher settings, linked file by file, so
-  changes made in the app appear here. Review `overrides.tsv` before committing: it can
-  hold folder paths, app names and server URLs. The app stores clipboard, snippets,
-  history and `opencode.password` in the same folder, so `.gitignore` allows files by
-  name. Never link the whole directory.
+- `config/switchblade/` – Switchblade launcher settings, linked as one
+  directory (`~/.config/switchblade` points at the repo) so app changes reach
+  the repo while `extensions/` and its files stay real inside it. Pull boot-only
+  files (`overrides.tsv`, `widgets.tsv`, `glass*.tsv`, layouts, weather) only
+  while Switchblade is quit. Review `overrides.tsv` before committing: it can
+  hold absolute app paths, macOS keycodes and server URLs. Secrets
+  (`opencode.password`, `gif.tsv`) and private state (clipboard, snippets,
+  history, `~/.local/share/switchblade`) never belong in the repo, so
+  `.gitignore` ignores everything and allows only explicit files. See
+  Switchblade's `docs/SYNC.md`.
 - `pi/agent/` – Pi agent settings and extensions.
 - Smaller configs: `bat`, `bd`, `gh`, `herdr`, `starship.toml`, `stylua`, `zed`,
   plus `gitconfig`, `gitignore` (global), `gitattributes`, and `lldbinit`.

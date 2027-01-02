@@ -58,6 +58,13 @@ config/switchblade/**
 !config/switchblade/extensions/
 !config/switchblade/extensions/kagi/
 !config/switchblade/extensions/kagi/switchblade.toml
+# Secrets, private settings and atomic-write staging — never commit
+config/switchblade/opencode.password
+config/switchblade/opencode.password.tmp.*
+config/switchblade/gif.tsv
+config/switchblade/gif.tsv.tmp.*
+config/switchblade/*.tmp.*
+config/switchblade/.DS_Store
 
 zsh/plugins.lock
 zsh/repositories
