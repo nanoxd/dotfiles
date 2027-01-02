@@ -3,7 +3,8 @@ X	app:/Applications/1Password for Safari.app
 X	app:/System/Applications/Utilities/Audio MIDI Setup.app
 H	app:/Applications/Ardia.app	15	11	✦⇧B
 H	app:/Applications/Fork.app	15	3	✦⇧F
-K	opt+space
+H	cmd:clipboard	15	8	✦⇧C
+K	cmd+space
 B	1
 CT	1
 HV	1
